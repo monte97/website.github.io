@@ -195,6 +195,7 @@ export const talks: Talk[] = [
     },
     links: {
       conference: 'https://dotnetconference.it/',
+      code: 'https://github.com/monte97/stryker-net-copilot',
     },
   },
   {
@@ -215,7 +216,7 @@ export const talks: Talk[] = [
     links: {
       conference: 'https://bari.devfest.it',
       article: '/blog/verificare/testing/mutation-testing-oltre-la-coverage/',
-      code: 'https://github.com/monte97/mutation-testing-demo',
+      code: 'https://github.com/monte97/stryker-net-copilot',
     },
   },
   {

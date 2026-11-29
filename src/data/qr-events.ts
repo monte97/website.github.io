@@ -75,7 +75,7 @@ export const qrEvents: QrEvent[] = [
     links: [
       { label: 'Il talk su montelli.dev', href: 'https://montelli.dev/talks/mutation-testing-devfest-bari-2026/' },
       { label: 'L’articolo', href: 'https://montelli.dev/blog/verificare/testing/mutation-testing-oltre-la-coverage/' },
-      { label: 'Il codice della demo', href: 'https://github.com/monte97/mutation-testing-demo' },
+      { label: 'Il codice della demo', href: 'https://github.com/monte97/stryker-net-copilot' },
     ],
   },
   {
@@ -83,6 +83,7 @@ export const qrEvents: QrEvent[] = [
     title: '.NET Conference 2026',
     links: [
       { label: 'Il talk su montelli.dev', href: 'https://montelli.dev/talks/test-stryker-net-copilot/' },
+      { label: 'Il codice della demo', href: 'https://github.com/monte97/stryker-net-copilot' },
     ],
   },
 ];
