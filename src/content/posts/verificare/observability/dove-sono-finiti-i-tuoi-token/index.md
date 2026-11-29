@@ -72,7 +72,7 @@ Le cose che cambiano rispetto ai servizi sono quattro:
 
 Il sistema è scritto a mano in Python, con l'SDK di Anthropic e Claude Haiku 5.5, senza un framework di agenti. Con LangGraph o LangChain buona parte della strumentazione arriva già fatta, e i concetti restano gli stessi.
 
-## OpenTelemetry dà un formato solo per agenti e servizi
+## Agenti e servizi si osservano con lo stesso formato
 
 > **Per approfondire**: come si strumenta un servizio con OpenTelemetry e si porta tutto su Grafana è nella [serie sull'osservabilità](/blog/verificare/observability/).
 
@@ -89,9 +89,9 @@ Nella demo i dati vanno a [Tempo](https://grafana.com/oss/tempo/) per le trace, 
 
 ## Seguire i token, come in un servizio
 
-Il primo passo lascia da parte il modello e tratta gli agenti come servizi. Le domande sono quelle di sempre: com'è andata una richiesta e quanto è costata, se è un comportamento normale o un caso, quali chiamate sono state fatte e dove è passato il tempo. Per ognuna c'è un segnale.
+Il primo passo lascia da parte il modello e tratta gli agenti come servizi. Le domande sono quelle di sempre: com'è andata una richiesta e quanto è costata, se è un comportamento normale o un caso, quali chiamate sono state fatte e dove è passato il tempo, e per ognuna c'è un segnale.
 
-Si parte con meno informazioni del solito. Una API REST risponde con un codice che dice com'è andata: iscrivere qualcuno a un workshop pieno dà un 409. Un agente risponde con del testo, e la richiesta di Giulia è un 200 come tutte le altre. La fattura del fornitore, a fine mese, è un totale unico che mescola richieste giuste, sbagliate e prove: la risposta di Giulia è costata poco più di mezzo centesimo, e da lì in poi conviene contare in token.
+Rispetto a un servizio si parte con meno informazioni. Una API REST risponde con un codice che dice com'è andata: iscrivere qualcuno a un workshop pieno dà un 409. Un agente risponde con del testo, e la richiesta di Giulia è un 200 come tutte le altre. La fattura del fornitore, a fine mese, è un totale unico che mescola richieste giuste, sbagliate e prove: la risposta di Giulia è costata poco più di mezzo centesimo, e da lì in poi conviene contare in token.
 
 ### Il log: una riga per chiamata, con il suo conto
 
@@ -110,7 +110,7 @@ Su trenta ripetizioni della domanda di Giulia, il contatore dice che il 64% dei 
 - una fra 50.000 e 60.000;
 - nessuna in mezzo.
 
-I valori sono multipli: un giro di avvisi costa circa 17.000 token, e quello che cambia è quante volte lavora. Il campione è piccolo, ma sembra così. Chi lo fa lavorare due o tre volte, però, nel log e nelle metriche non c'è.
+I valori sono multipli: un giro di avvisi costa circa 17.000 token, e quello che cambia è quante volte lavora. Il campione è piccolo, quindi va preso come un'indicazione. Chi lo fa lavorare due o tre volte, però, nel log e nelle metriche non c'è.
 
 ### La trace: lo stesso lavoro, pagato due volte
 
@@ -124,7 +124,7 @@ La trace di Giulia in Tempo mostra coordina che occupa tutto il flusso e lancia 
 
 Lo stesso identificativo di trace sta su tutti e tre i segnali. Il valore registrato nell'istogramma porta con sé la trace da cui viene (un exemplar), ogni span eredita la trace dal padre, e l'handler di OpenTelemetry la scrive su ogni riga di log. Nessuna di queste correlazioni è scritta nell'applicazione.
 
-Dallo span dello strumento di avvisi, un clic porta alla sua riga di log: 40 pagine, 400 avvisi, nessun filtro. Lo strumento legge tutta la bacheca del giorno, ed ecco dove vanno i sedicimila token. Dopo 400 avvisi, la risposta di avvisi è «Nessun avviso.», e la risposta a Giulia resta sbagliata.
+Dallo span dello strumento di avvisi, un clic porta alla sua riga di log: 40 pagine, 400 avvisi, nessun filtro. Lo strumento legge tutta la bacheca del giorno, e lì finiscono i sedicimila token. Dopo 400 avvisi, la risposta di avvisi è «Nessun avviso.», e la risposta a Giulia resta sbagliata.
 
 Gli strumenti dei servizi hanno risposto alle domande dei servizi: 47.062 token, avvisi al 64%, chiamato due volte, 400 avvisi letti. Da qui non si vede il motivo per cui avvisi non ha trovato l'avviso giusto.
 
@@ -138,17 +138,15 @@ Avvisi è fatto di istruzioni e di uno strumento. Le istruzioni sono poche righe
 
 Di default la telemetria della chiamata al modello porta solo i metadati: modello, token, motivo di fine. Con il testo acceso, nello stesso span arrivano anche le istruzioni, tutti i messaggi letti e tutto quello che il modello ha scritto, ragionamento compreso.
 
-Il testo è spento di default per una ragione precisa: dentro c'è quello che scrivono gli utenti, email comprese, e chi lo accende decide cosa mascherare. Con l'SDK di Anthropic è un'opzione del client, `content_mode`, da `metadata_only` a `content`. Le librerie di OpenTelemetry per gli altri fornitori hanno una variabile d'ambiente.
+Il testo è spento di default perché dentro c'è quello che scrivono gli utenti, email comprese, e chi lo accende decide cosa mascherare. Con l'SDK di Anthropic è un'opzione del client, `content_mode`, da `metadata_only` a `content`. Le librerie di OpenTelemetry per gli altri fornitori hanno una variabile d'ambiente.
 
-Lo span di avvisi diventa così leggibile per intero. Il testo lo scrive l'SDK, copiando quello che parte verso il modello (le istruzioni, la richiesta di coordina, il risultato dello strumento che il ciclo dell'agente rimette nei messaggi) e quello che torna. I 16.321 token sono la richiesta di coordina e i 400 avvisi.
+Con il testo acceso, lo span di avvisi si legge per intero. Lo scrive l'SDK, copiando quello che parte verso il modello (le istruzioni, la richiesta di coordina, il risultato dello strumento che il ciclo dell'agente rimette nei messaggi) e quello che torna. I 16.321 token sono la richiesta di coordina e i 400 avvisi.
 
 ### Il filtro era la domanda
 
-Avvisi ha ricevuto una richiesta di quattro parole: «workshop Kubernetes da zero». Solo il titolo. Nessuno dei 400 avvisi nomina il workshop, e le istruzioni chiedono di riportare solo quello che riguarda la richiesta: «Nessun avviso.».
+Avvisi ha ricevuto una richiesta di quattro parole: «workshop Kubernetes da zero», cioè solo il titolo. Nessuno dei 400 avvisi nomina il workshop, e le istruzioni chiedono di riportare solo quello che riguarda la richiesta: «Nessun avviso.».
 
-Nel ragionamento si vede cosa ha scartato. I candidati più vicini sono tre tavoli riservati al gruppo Cloud Native, e collegarli al workshop, scrive il modello, sarebbe una supposizione. L'avviso giusto è il 226°: la sala B chiude alle 15:00, e le sessioni del pomeriggio in sala B iniziano un'ora prima. Parla della sala, e per collegarlo al workshop bisogna sapere che il workshop è in sala B.
-
-Avvisi la sala non la sapeva, perché il suo compito è stretto per progetto.
+Nel ragionamento si vede cosa ha scartato. I candidati più vicini sono tre tavoli riservati al gruppo Cloud Native, e collegarli al workshop, scrive il modello, sarebbe una supposizione. L'avviso giusto è il 226°: la sala B chiude alle 15:00, e le sessioni del pomeriggio in sala B iniziano un'ora prima. Parla della sala, e per collegarlo al workshop bisogna sapere che il workshop è in sala B, e avvisi la sala non la sapeva: il suo compito è stretto per progetto.
 
 ### La sala è arrivata dopo la risposta di avvisi
 
@@ -198,10 +196,10 @@ I conti dei token non cambiano: vengono dalle metriche, che l'applicazione manda
 
 Su mille richieste, cinquanta delle quali con una chiamata anomala, i byte delle trace calcolati sulle richieste registrate sono:
 
-- senza ottimizzazioni pesano 78 MB, più dei 72 delle sole sane perché le anomale pesano di più;
-- con il testo solo sulle anomale, 41 MB;
-- tenendo una su cinque delle altre, 23 MB;
-- con le due leve insieme, 15 MB, l'80% in meno, e le anomale ci sono tutte, con il testo.
+- 78 MB senza ottimizzazioni, più dei 72 delle sole sane perché le anomale pesano di più;
+- 41 MB con il testo solo sulle anomale;
+- 23 MB tenendo una su cinque delle altre;
+- 15 MB con le due leve insieme, l'80% in meno, e le anomale ci sono tutte, con il testo.
 
 > **Per approfondire**: tail sampling e conservazione dei dati, con le stime di costo su un sistema a servizi, sono nell'[articolo su OpenTelemetry in produzione](/blog/verificare/observability/05-management/).
 

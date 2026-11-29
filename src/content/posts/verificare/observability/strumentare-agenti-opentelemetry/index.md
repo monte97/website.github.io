@@ -51,13 +51,13 @@ Strumentare vuol dire far uscire dal codice tre segnali (trace, metriche e log) 
 
 - **L'API** (`opentelemetry-api`) è quello che il codice chiama: apri uno span, aggiungi un valore a un contatore. Da sola non fa niente: senza un SDK configurato, ogni chiamata è un'operazione vuota.
 - **L'SDK** (`opentelemetry-sdk`) implementa l'API e decide cosa succede ai dati. Si configura una volta per processo, all'avvio.
-- **La risorsa** (`Resource`) descrive chi produce i dati: `service.name`, `service.version`. Si attacca a tutti i segnali, ed è quello che in Grafana permette di filtrare per servizio e versione.
+- **La risorsa** (`Resource`) descrive chi produce i dati: `service.name`, `service.version`. Si attacca a tutti i segnali, e in Grafana permette di filtrare per servizio e versione.
 - **Il provider** (`TracerProvider`, `MeterProvider`, `LoggerProvider`) è il punto di configurazione di un segnale: tiene la risorsa e la catena di cosa fare con i dati. Da lui si ottengono il tracer, il meter e il logger.
 - **Il processore** decide quando e come un dato finito va avanti: subito, uno alla volta, oppure a lotti (`BatchSpanProcessor`), che è quello da usare in produzione. Un processore può anche cambiare i dati prima che escano, passando avanti una copia modificata dello span.
 - **L'exporter** decide dove vanno. Con OTLP, il formato di OpenTelemetry, la destinazione è di solito un [Collector](https://opentelemetry.io/docs/collector/), che li smista ai backend.
 - **Le convenzioni semantiche** fissano i nomi: come si chiama uno span, quali attributi porta. Per i modelli e gli agenti sono le [convenzioni GenAI](https://opentelemetry.io/docs/specs/semconv/gen-ai/), con il prefisso `gen_ai.`.
 
-Quanto codice si scrive dipende dalla differenza fra due tipi di strumentazione. La **strumentazione automatica** è quella che una libreria fa da sola: il client HTTP, il driver del database, il client del modello creano span senza che il codice dell'applicazione cambi. La **strumentazione manuale** è quella che si scrive, per le cose che solo l'applicazione conosce. In un sistema di agenti, gli agenti stessi sono fra queste.
+Quanto codice si scrive dipende da quanta strumentazione è automatica. La **strumentazione automatica** è quella che una libreria fa da sola: il client HTTP, il driver del database, il client del modello creano span senza che il codice dell'applicazione cambi. La **strumentazione manuale** è quella che si scrive, per le cose che solo l'applicazione conosce. In un sistema di agenti, gli agenti stessi sono fra queste.
 
 ## Una risorsa, tre provider
 
@@ -154,7 +154,7 @@ Argomenti e risultato sono attributi opzionali nelle convenzioni, perché posson
 
 Quando coordina chiama avvisi, per il modello di coordina avvisi è uno strumento come gli altri. Le convenzioni lo scrivono così: uno span `execute_tool avvisi` del chiamante, con `gen_ai.agent.name` del chiamante, `gen_ai.transfer.mode` a `return_to_caller` e `gen_ai.transfer.target.name` con il nome del chiamato. Dentro, lo span `invoke_agent avvisi`.
 
-Senza questo arco, la trace mostra gli agenti ma non chi ha chiamato chi. Nella demo è l'arco che rivela un agente chiamato due volte per la stessa richiesta.
+Senza questo arco, la trace mostra gli agenti ma non chi ha chiamato chi. Nella demo è da questo arco che si vede un agente chiamato due volte per la stessa richiesta.
 
 ### Gli attributi che lo standard non ha
 
@@ -164,7 +164,7 @@ Quello che un'applicazione sa di sé non sta in nessuna convenzione: quante pagi
 
 `start_as_current_span` apre uno span e lo rende lo span corrente: ogni span aperto dopo, nello stesso flusso di esecuzione, diventa suo figlio. In Python il contesto corrente vive in una variabile di contesto, e nei sistemi di agenti il parallelismo la perde facilmente.
 
-Quando il modello chiede più strumenti nello stesso giro, la demo li esegue in parallelo, un thread per chiamata. Un thread di un `ThreadPoolExecutor` parte senza il contesto di chi lo lancia, e gli span che apre diventano radici di trace nuove: i due rami paralleli spariscono dalla trace della richiesta. Il contesto va copiato a mano:
+Quando il modello chiede più strumenti nello stesso giro, la demo li esegue in parallelo, un thread per chiamata. Un thread di un `ThreadPoolExecutor` parte senza il contesto di chi lo lancia, e gli span che apre diventano radici di trace nuove: i rami paralleli spariscono dalla trace della richiesta. Il contesto va copiato a mano:
 
 ```python
 # osservare_a_strati/agenti/ciclo.py (ridotto)
@@ -191,7 +191,7 @@ TOKEN_IN.add(ingresso, attributi)
 TOKEN_OUT.add(u.output_tokens, attributi)
 ```
 
-Due dettagli contano:
+Il codice tiene conto di due cose:
 
 - **La cache**: Anthropic mette in `input_tokens` solo i token dopo l'ultimo punto di cache, e il totale in ingresso è la somma dei tre campi. OpenAI li conta già dentro. Sommare i campi sbagliati sottostima il conto senza avvisare.
 - **Il nome dell'agente** fra gli attributi della metrica è una mia aggiunta: le convenzioni non lo prevedono, e senza non si sa chi spende.
@@ -200,7 +200,7 @@ A fine richiesta, la demo registra anche un istogramma, con un nome suo (`assist
 
 Il contatore dice quanto ha speso ogni agente; l'istogramma dice com'è fatto il consumo, per esempio se un agente lavora una, due o tre volte.
 
-Siccome la misura avviene dentro lo span della richiesta, ogni valore porta con sé la trace da cui viene (un exemplar), e dal grafico si apre la trace. Due condizioni: l'SDK di Python attacca l'exemplar solo se lo span è campionato, e Prometheus lo conserva solo con `--enable-feature=exemplar-storage`.
+Siccome la misura avviene dentro lo span della richiesta, ogni valore porta con sé la trace da cui viene (un exemplar), e dal grafico si apre la trace. L'SDK di Python, però, attacca l'exemplar solo se lo span è campionato, e Prometheus lo conserva solo con `--enable-feature=exemplar-storage`.
 
 Le metriche passano tutte: il campionamento delle trace, che avviene dopo, non tocca i conti.
 
