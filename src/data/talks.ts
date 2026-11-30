@@ -220,6 +220,25 @@ export const talks: Talk[] = [
     },
   },
   {
+    slug: 'linq-2015-dotnet-11',
+    title: {
+      it: "Ho aggiornato a .NET 11. Il mio LINQ del 2015 se n'è accorto?",
+      en: "I upgraded to .NET 11. Did my 2015 LINQ notice?",
+    },
+    language: 'it',
+    event: '.NET Conf 2026 Romagna',
+    date: '2026-12-16',
+    location: 'Faenza, IT',
+    status: 'upcoming',
+    abstract: {
+      it: "In tante applicazioni .NET ci sono query LINQ scritte anni fa, quando si faceva GroupBy e poi Count, i dizionari si costruivano a mano e ogni passaggio creava una lista nuova. Aggiornando a .NET 11 vanno più veloci da sole, o conviene metterci le mani?\n\nPer scoprirlo prendiamo un programma che assegna le consegne ai mezzi di una flotta, scritto apposta alla vecchia maniera, e lo misuriamo con BenchmarkDotNet su tutte le versioni, da .NET Framework 4.8 a .NET 11. Poi lo riscriviamo con quello che offrono oggi .NET 11 e C# 15, come FullJoin, CountBy e le nuove collection expression, e lo misuriamo di nuovo. Infine lo mettiamo dietro un'API con EF Core 11 e PostgreSQL e lo carichiamo di richieste, per vedere quanto del guadagno resta quando c'è di mezzo il database.\n\nTorniamo a casa sapendo cosa cercare nel nostro codice, e quando vale la pena aggiornare, riscrivere o lasciare tutto com'è.",
+      en: "Plenty of .NET applications carry LINQ queries written years ago, back when you did GroupBy and then Count, built dictionaries by hand and created a new list at every step. Upgrade to .NET 11 and do they get faster on their own, or is it worth rolling up your sleeves?\n\nTo find out we take a program that assigns deliveries to the vehicles of a fleet, written the old way on purpose, and measure it with BenchmarkDotNet on every version from .NET Framework 4.8 to .NET 11. Then we rewrite it with what .NET 11 and C# 15 offer today, such as FullJoin, CountBy and the new collection expressions, and measure it again. Finally we put it behind an API with EF Core 11 and PostgreSQL and load it with requests, to see how much of the gain is left once the database is in the way.\n\nWe go home knowing what to look for in our own code, and when it pays to upgrade, to rewrite, or to leave things as they are.",
+    },
+    links: {
+      conference: 'https://www.meetup.com/devromagna/events/317381784/',
+    },
+  },
+  {
     slug: 'il-tuo-collega-piu-produttivo',
     title: {
       it: "Il tuo collega più produttivo scrive test inutili",
