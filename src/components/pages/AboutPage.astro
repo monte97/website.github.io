@@ -133,22 +133,22 @@ const allLinks = [
 ---
 
 <PageLayout title={t.pageTitle} description={t.pageDesc} ogImage="/og/about.png" lang={lang}>
-  <section slot="hero" class="bg-base-light">
+  <section slot="hero" class="bg-base-light dark:bg-base-dark">
     <div class="max-w-5xl mx-auto px-5 pt-12 pb-4 md:pt-16 grid md:grid-cols-[1.1fr_1fr] gap-8 md:gap-12 items-center">
       <div>
-        <p class="text-[13px] font-semibold uppercase tracking-[0.12em] text-text-muted mb-4">{t.pageTitle}</p>
-        <h1 class="text-[2.6rem] sm:text-5xl md:text-[3.5rem] font-extrabold tracking-tight leading-[1.05] text-text-dark">{author.name}</h1>
+        <p class="label-mono !text-accent-ink mb-4">{t.pageTitle}</p>
+        <h1 class="text-5xl sm:text-6xl md:text-7xl font-black tracking-tight leading-[1.02] text-text-dark dark:text-text-light">{author.name}</h1>
         <p class="mt-4 text-lg md:text-xl text-text-muted leading-relaxed">{t.heroSubtitle}</p>
-        <p class="mt-2 text-lg text-text-dark"><strong class="text-accent font-bold">{t.hello}</strong></p>
+        <p class="mt-2 text-lg text-text-dark"><strong class="text-accent-ink font-bold">{t.hello}</strong></p>
         <div class="mt-7 flex flex-wrap gap-3">
           <a href={calLink} target="_blank" rel="noopener noreferrer" data-umami-event="cta-about-hero"
-            class="inline-flex items-center rounded-lg bg-accent px-5 py-3.5 font-semibold text-white hover:bg-accent-hover transition-colors">{t.ctaPrimary}</a>
+            class="inline-flex items-center border-4 border-accent bg-accent px-6 py-3.5 font-black text-text-dark hover:bg-accent-hover hover:border-accent-hover transition-colors">{t.ctaPrimary}</a>
           <a href={cvHref}
-            class="inline-flex items-center rounded-lg border-[1.5px] border-text-dark/80 px-5 py-3.5 font-semibold text-text-dark hover:border-accent hover:text-accent transition-colors">{t.cvLabel}</a>
+            class="inline-flex items-center border-4 border-text-dark dark:border-text-light px-6 py-3.5 font-black text-text-dark dark:text-text-light hover:border-accent transition-colors">{t.cvLabel}</a>
         </div>
       </div>
       <img src="/images/home/palco.webp" alt={t.photoAlt} width="830" height="724" loading="eager"
-        class="w-full aspect-[4/3] md:aspect-[830/724] object-cover object-[70%_30%] rounded-2xl border border-border" />
+        class="w-full aspect-[4/3] md:aspect-[830/724] object-cover object-[70%_30%]" />
     </div>
   </section>
 
@@ -157,7 +157,7 @@ const allLinks = [
   </blockquote>
 
   <section class="mt-14 grid md:grid-cols-[200px_1fr] gap-4 md:gap-12">
-    <h2 class="text-2xl md:text-3xl font-extrabold tracking-tight text-text-dark">{t.whoTitle}</h2>
+    <h2 class="text-3xl md:text-4xl font-black tracking-tight text-text-dark">{t.whoTitle}</h2>
     <div class="space-y-4 max-w-2xl">
       {t.whoBody.map((p) => (
         <p class="text-text-muted text-lg leading-relaxed">{p}</p>
@@ -166,16 +166,16 @@ const allLinks = [
   </section>
 
   <section class="mt-14 grid md:grid-cols-[200px_1fr] gap-4 md:gap-12">
-    <h2 class="text-2xl md:text-3xl font-extrabold tracking-tight text-text-dark">{t.checkLabel}</h2>
-    <div class="border-t border-border">
+    <h2 class="text-3xl md:text-4xl font-black tracking-tight text-text-dark">{t.checkLabel}</h2>
+    <div class="border-t-[5px] border-text-dark dark:border-text-light">
       {allLinks.map((r) => (
         <a href={r.href} {...(r.ext ? { target: '_blank', rel: 'noopener noreferrer', 'data-umami-event': 'click-social', 'data-umami-event-platform': 'linkedin' } : {})} class="group flex items-center gap-4 py-5 border-b border-border">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="h-[26px] w-[26px] flex-none text-accent" set:html={icons[r.i as keyof typeof icons]} aria-hidden="true"></svg>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="h-[26px] w-[26px] flex-none text-accent-ink" set:html={icons[r.i as keyof typeof icons]} aria-hidden="true"></svg>
           <span class="flex-1">
-            <span class="block font-bold text-text-dark group-hover:text-accent transition-colors">{r.label}</span>
+            <span class="block font-bold text-text-dark group-hover:text-accent-ink transition-colors">{r.label}</span>
             {r.desc && <span class="block text-[15px] text-text-muted leading-snug mt-0.5">{r.desc}</span>}
           </span>
-          <span class="shrink-0 text-text-muted group-hover:text-accent transition-colors" aria-hidden="true">&rarr;</span>
+          <span class="shrink-0 text-text-muted group-hover:text-accent-ink transition-colors" aria-hidden="true">&rarr;</span>
         </a>
       ))}
     </div>

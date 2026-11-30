@@ -37,17 +37,17 @@ const t = lang === 'en'
     };
 ---
 
-<section class="py-20 border-t border-border/30 dark:border-border-dark/30 fade-in-section" aria-label={t.eyebrow}>
+<section class="py-20 fade-in-section" aria-label={t.eyebrow}>
   <div class="max-w-5xl mx-auto px-5">
     <SectionHeading eyebrow={t.eyebrow} title={t.title} subtitle={t.intro(all.length)} />
 
-    <div class="grid md:grid-cols-3 gap-4">
+    <div class="grid md:grid-cols-3 gap-10">
       {shown.map((cs) => (
-        <a href={`${prefix}/case-study/${cs.id}/`} class="group surface-link block p-5">
+        <a href={`${prefix}/case-study/${cs.id}/`} class="group surface-link block pt-5">
           {cs.data.eyebrow && (
-            <p class="label-mono !text-accent">{cs.data.eyebrow.split('·').pop()!.trim()}</p>
+            <p class="label-mono !text-accent-ink">{cs.data.eyebrow.split('·').pop()!.trim()}</p>
           )}
-          <h3 class="mt-2 font-semibold text-text-dark dark:text-text-light leading-snug group-hover:text-accent transition-colors">
+          <h3 class="mt-2 text-lg font-black tracking-tight text-text-dark dark:text-text-light leading-snug group-hover:text-accent-ink transition-colors">
             {cs.data.title}
           </h3>
           {cs.data.esito && (
@@ -57,8 +57,8 @@ const t = lang === 'en'
       ))}
     </div>
 
-    <p class="mt-6">
-      <a href={`${prefix}/case-study/`} class="text-sm font-semibold text-accent hover:underline">{t.all} &rarr;</a>
+    <p class="mt-8">
+      <a href={`${prefix}/case-study/`} class="text-sm font-black text-accent-ink hover:underline">{t.all} &rarr;</a>
     </p>
   </div>
 </section>

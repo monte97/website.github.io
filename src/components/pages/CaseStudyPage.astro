@@ -159,12 +159,12 @@ const t = lang === 'en'
     <section class="py-12 md:py-16 bg-base-light">
       <div class="max-w-6xl mx-auto px-5">
         {caseStudies.length === 0 ? (
-          <div class="max-w-xl mx-auto text-center surface-card border-dashed p-10">
+          <div class="max-w-xl mx-auto text-center surface-card pt-8">
             <h2 class="text-lg font-bold text-text-dark mb-2">{t.emptyTitle}</h2>
             <p class="text-text-muted text-sm">{t.emptyDesc}</p>
           </div>
         ) : (
-          <ul class="grid gap-5 md:grid-cols-3">
+          <ul class="grid gap-10 md:grid-cols-3">
             {caseStudies.map((cs) => {
               const cover = coverFor(cs.id);
               const shot = shotFor(cs.data.shots);
@@ -172,27 +172,27 @@ const t = lang === 'en'
                 <li>
                   <a
                     href={`${prefix}/case-study/${cs.id}/`}
-                    class="group flex h-full flex-col overflow-hidden rounded-2xl border border-border bg-white transition hover:border-accent hover:shadow-[0_12px_30px_rgba(45,45,58,0.08)]"
+                    class="group surface-link flex h-full flex-col pt-5"
                   >
                     {cover ? (
-                      <Image src={cover} alt="" widths={[400, 640]} sizes="(min-width: 768px) 340px, 100vw" class="aspect-video w-full object-cover border-b border-border" />
+                      <Image src={cover} alt="" widths={[400, 640]} sizes="(min-width: 768px) 340px, 100vw" class="aspect-video w-full object-cover" />
                     ) : (
-                      <div class="relative flex aspect-video flex-col justify-end overflow-hidden bg-[#1f1f29] p-4 text-white">
+                      <div class="relative flex aspect-video flex-col justify-end overflow-hidden bg-[#1F2A44] p-4 text-white">
                         {shot && shot.portrait ? (
-                          <img src={shot.src} alt="" loading="lazy" class="absolute right-5 top-5 w-[27%] rounded-xl border-[3px] border-[#3a3a48] object-cover object-top shadow-lg" style="height:115%" />
+                          <img src={shot.src} alt="" loading="lazy" class="absolute right-5 top-5 w-[27%] rounded-xl border-[3px] border-white/30 object-cover object-top" style="height:115%" />
                         ) : shot ? (
-                          <img src={shot.src} alt="" loading="lazy" class="absolute -right-2 top-5 h-auto w-[84%] rounded-tl-lg border border-white/20 shadow-lg" />
+                          <img src={shot.src} alt="" loading="lazy" class="absolute -right-2 top-5 h-auto w-[84%] rounded-tl-lg border border-white/20" />
                         ) : (
-                          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" class="absolute -right-4 -top-4 h-36 w-36 text-accent opacity-90" aria-hidden="true">
+                          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" class="absolute -right-4 -top-4 h-36 w-36 text-accent-ink opacity-90" aria-hidden="true">
                             <path d={iconFor(cs.data.tags, cs.data.pillar)} />
                           </svg>
                         )}
-                        <span class="relative text-xs font-bold uppercase tracking-[0.12em] text-accent">{pillarLabels[cs.data.pillar][lang]}</span>
-                        <span class="relative mt-1 text-2xl font-extrabold tracking-tight leading-tight">{cs.data.tags[0] ?? pillarLabels[cs.data.pillar][lang]}</span>
+                        <span class="relative label-mono !text-accent text-xs">{pillarLabels[cs.data.pillar][lang]}</span>
+                        <span class="relative mt-1 text-2xl font-black tracking-tight leading-tight">{cs.data.tags[0] ?? pillarLabels[cs.data.pillar][lang]}</span>
                       </div>
                     )}
-                    <div class="px-5 pb-6 pt-4">
-                      <h2 class="text-lg font-extrabold leading-snug tracking-tight text-text-dark text-balance group-hover:text-accent transition-colors">{cs.data.title}</h2>
+                    <div class="pt-4 pb-2">
+                      <h2 class="text-xl font-black leading-snug tracking-tight text-text-dark text-balance group-hover:text-accent-ink transition-colors">{cs.data.title}</h2>
                       <p class="mt-2 line-clamp-2 text-[15px] leading-snug text-text-muted">{cs.data.description}</p>
                     </div>
                   </a>

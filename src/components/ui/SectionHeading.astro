@@ -25,14 +25,14 @@ const centered = align === 'center';
 ---
 
 <div class:list={[extra, centered && 'text-center']}>
-  {eyebrow && <p class="label-mono !text-accent mb-3">{eyebrow}</p>}
+  {eyebrow && <p class="label-mono !text-accent-ink mb-3">{eyebrow}</p>}
 
   <div class:list={['flex flex-wrap items-baseline gap-x-4 gap-y-1', action && 'justify-between']}>
-    <h2 class="text-3xl md:text-[2.5rem] leading-[1.1] font-extrabold tracking-tight text-text-dark max-w-3xl">
+    <h2 class="text-4xl md:text-5xl leading-[1.05] font-black tracking-tight text-text-dark dark:text-text-light max-w-3xl">
       {title}
     </h2>
     {action && (
-      <a href={action.href} class="text-sm font-semibold text-accent hover:underline">
+      <a href={action.href} class="text-sm font-semibold text-accent-ink hover:underline">
         {action.label} &rarr;
       </a>
     )}

@@ -154,13 +154,13 @@ const line = 'border-border';
 
     <section class="max-w-5xl mx-auto px-5 py-16 md:py-20">
       <SectionHeading title={t.whatTitle} />
-      <div class={`grid md:grid-cols-2 border-t ${line}`}>
+      <div class={`grid md:grid-cols-2 border-t-[5px] border-text-dark`}>
         {services.map((s, i) => (
           <a href={s.data.link ? `${prefix}${s.data.link}` : `${prefix}/case-study/`}
             class={`group flex gap-4 py-6 border-b ${line} md:odd:pr-8 md:even:pl-8 md:even:border-l`}>
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="h-[26px] w-[26px] flex-none text-accent mt-0.5" set:html={icons[areaIcons[i] as keyof typeof icons]} aria-hidden="true"></svg>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="h-[26px] w-[26px] flex-none text-accent-ink mt-0.5" set:html={icons[areaIcons[i] as keyof typeof icons]} aria-hidden="true"></svg>
             <div>
-              <h3 class="text-lg font-bold text-text-dark group-hover:text-accent transition-colors">{lang === 'en' ? (s.data.titleEn ?? s.data.title) : s.data.title}</h3>
+              <h3 class="text-lg font-black text-text-dark group-hover:text-accent-ink transition-colors">{lang === 'en' ? (s.data.titleEn ?? s.data.title) : s.data.title}</h3>
               <p class="mt-1 text-[15px] text-text-muted leading-snug">
                 {(lang === 'en' ? (s.data.itemsEn ?? s.data.items) : s.data.items).slice(0, 3).join(' · ')}
               </p>
@@ -168,9 +168,9 @@ const line = 'border-border';
           </a>
         ))}
         <a href={`${prefix}/workshop/`} class={`group flex gap-4 py-6 border-b ${line} md:odd:pr-8 md:even:pl-8 md:even:border-l`}>
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="h-[26px] w-[26px] flex-none text-accent mt-0.5" set:html={icons.teach} aria-hidden="true"></svg>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="h-[26px] w-[26px] flex-none text-accent-ink mt-0.5" set:html={icons.teach} aria-hidden="true"></svg>
           <div>
-            <h3 class="text-lg font-bold text-text-dark group-hover:text-accent transition-colors">{t.trainingTitle}</h3>
+            <h3 class="text-lg font-black text-text-dark group-hover:text-accent-ink transition-colors">{t.trainingTitle}</h3>
             <p class="mt-1 text-[15px] text-text-muted leading-snug">{t.trainingBody}</p>
           </div>
         </a>
@@ -178,65 +178,64 @@ const line = 'border-border';
     </section>
 
     <section class="max-w-5xl mx-auto px-5 pb-16 md:pb-20">
-      <h2 class="text-3xl md:text-[2.5rem] font-extrabold tracking-tight leading-[1.1] text-text-dark max-w-3xl">
-        {t.plansTitleA}<span class="text-accent">{t.plansTitleB}</span>.
+      <h2 class="text-4xl md:text-5xl font-black tracking-tight leading-[1.05] text-text-dark max-w-3xl">
+        {t.plansTitleA}<span class="text-accent-ink">{t.plansTitleB}</span>.
       </h2>
 
-      <div class="mt-10 grid md:grid-cols-[1.1fr_1fr_1fr] gap-5 items-stretch">
+      <div class="mt-10 grid md:grid-cols-[1.1fr_1fr_1fr] gap-10 items-stretch">
         {t.plans.map(p => (
           <div class:list={[
-            'relative flex flex-col rounded-2xl p-7 bg-white',
-            p.hot ? 'border-2 border-accent shadow-[0_18px_40px_rgba(232,151,58,.18)]' : 'border border-border',
+            'flex flex-col pt-5',
+            p.hot ? 'border-t-[14px] border-accent' : 'border-t-[5px] border-text-dark',
           ]}>
-            {p.hot && <span class="absolute -top-3 left-6 rounded-full bg-accent px-2.5 py-1 text-xs font-bold text-white">{t.badge}</span>}
-            <h3 class="text-lg font-bold text-text-dark">{p.h}</h3>
+            {p.hot && <p class="label-mono !text-accent-ink mb-2">{t.badge}</p>}
+            <h3 class:list={['text-xl font-black tracking-tight', p.hot ? 'text-accent-ink' : 'text-text-dark']}>{p.h}</h3>
             <div class="mt-3 flex items-baseline gap-1.5">
-              <span class:list={['font-extrabold tracking-tight text-text-dark', p.per ? 'text-[2.75rem] leading-none' : 'text-[2rem] leading-tight']}>{p.amt}</span>
+              <span class:list={['display text-text-dark', p.per ? 'text-[2.75rem] leading-none' : 'text-[2rem] leading-tight']}>{p.amt}</span>
               {p.per && <span class="text-text-muted">{p.per}</span>}
             </div>
             <p class="mt-1.5 text-[15px] text-text-muted">{p.sub}</p>
-            <ul class="mt-5 pt-4 border-t border-border grid gap-2.5 text-[15px] text-text-dark flex-1">
+            <ul class="mt-5 text-[15px] text-text-dark flex-1">
               {p.li.map(x => (
-                <li class="flex gap-2.5"><span class="mt-[7px] h-[7px] w-[7px] flex-none rounded-full bg-accent"></span>{x}</li>
+                <li class="border-t border-border py-3 first:border-t-0 first:pt-0">{x}</li>
               ))}
             </ul>
             <a href={calLink} target="_blank" rel="noopener noreferrer" data-umami-event="cta-servizi-piano"
               class:list={[
-                'mt-6 rounded-lg px-4 py-3 text-center font-semibold transition-colors',
-                p.hot ? 'bg-accent text-white hover:bg-accent-hover' : 'border-[1.5px] border-text-dark/80 text-text-dark hover:border-accent hover:text-accent',
+                'mt-6 border-4 px-6 py-3 text-center font-black transition-colors',
+                p.hot ? 'bg-accent border-accent text-text-dark hover:bg-accent-hover hover:border-accent-hover' : 'border-text-dark text-text-dark hover:border-accent',
               ]}>{p.cta}</a>
           </div>
         ))}
       </div>
 
-      <div class={`mt-12 grid md:grid-cols-4 border-y ${line}`}>
+      <div class={`mt-12 grid md:grid-cols-4 border-t-[5px] border-text-dark`}>
         {t.how.map((h, i) => (
           <div class:list={['py-6 md:px-5', i > 0 ? `border-t md:border-t-0 md:border-l ${line}` : 'md:pl-0']}>
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="h-[26px] w-[26px] text-accent" set:html={icons[h.i as keyof typeof icons]} aria-hidden="true"></svg>
-            <p class="mt-3 font-bold text-text-dark">{h.b}</p>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="h-[26px] w-[26px] text-accent-ink" set:html={icons[h.i as keyof typeof icons]} aria-hidden="true"></svg>
+            <p class="mt-3 font-black text-text-dark">{h.b}</p>
             <p class="text-[15px] text-text-muted leading-snug">{h.d}</p>
           </div>
         ))}
       </div>
 
-      <div class="mt-9 mx-auto max-w-2xl flex gap-3.5 items-start rounded-2xl border border-border bg-white px-5 py-4 text-text-muted leading-relaxed">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="h-[26px] w-[26px] flex-none text-accent" aria-hidden="true"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z"/><path d="M9 12l2 2 4-4"/></svg>
+      <div class="mt-9 mx-auto max-w-2xl flex gap-3.5 items-start border-t-[5px] border-text-dark pt-5 text-text-muted leading-relaxed">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="h-[26px] w-[26px] flex-none text-accent-ink" aria-hidden="true"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z"/><path d="M9 12l2 2 4-4"/></svg>
         <p><strong class="text-text-dark">{t.gb}</strong>{t.gd}</p>
       </div>
     </section>
 
     <section class="max-w-5xl mx-auto px-5 pb-16 md:pb-20">
-      <h2 class="text-3xl md:text-[2.5rem] font-extrabold tracking-tight leading-[1.1] text-text-dark max-w-3xl">
-        {t.subTitleA}<span class="text-accent">{t.subTitleB}</span>.
+      <h2 class="text-4xl md:text-5xl font-black tracking-tight leading-[1.05] text-text-dark max-w-3xl">
+        {t.subTitleA}<span class="text-accent-ink">{t.subTitleB}</span>.
       </h2>
       <p class="mt-4 text-lg text-text-muted leading-relaxed max-w-2xl">{t.subLead}</p>
-      <ol class="mt-10 grid md:grid-cols-4 gap-8 md:gap-6 relative">
-        <span class="hidden md:block absolute top-[21px] left-[22px] right-[22px] h-[2px] bg-accent/30" aria-hidden="true"></span>
-        {t.steps.map((st, i) => (
-          <li class="relative">
-            <span class="relative z-10 grid place-items-center w-11 h-11 rounded-full bg-accent text-white font-extrabold">{i + 1}</span>
-            <p class="mt-4 font-mono text-[11px] uppercase tracking-[0.12em] text-accent font-bold">{st.k}</p>
-            <h3 class="mt-1 text-lg font-bold text-text-dark">{st.h}</h3>
+      <ol class="mt-10 grid md:grid-cols-4 gap-10 relative">
+                {t.steps.map((st, i) => (
+          <li class="relative border-t-[5px] border-text-dark pt-4">
+            <span class="display text-4xl text-accent-ink">{i + 1}</span>
+            <p class="mt-2 label-mono !text-accent-ink">{st.k}</p>
+            <h3 class="mt-1 text-lg font-black text-text-dark">{st.h}</h3>
             <p class="mt-1 text-[15px] text-text-muted leading-snug">{st.d}</p>
           </li>
         ))}
@@ -246,12 +245,12 @@ const line = 'border-border';
 
     <section class="max-w-3xl mx-auto px-5 pb-16 md:pb-20">
       <SectionHeading title={t.faqTitle} />
-      <div class={`border-t ${line}`}>
+      <div class={`border-t-[5px] border-text-dark`}>
         {t.faq.map((f) => (
           <details class={`group border-b ${line}`}>
-            <summary class="flex items-center justify-between gap-4 py-4 cursor-pointer font-semibold text-text-dark hover:text-accent transition-colors">
+            <summary class="flex items-center justify-between gap-4 py-4 cursor-pointer font-semibold text-text-dark hover:text-accent-ink transition-colors">
               {f.q}
-              <span class="text-accent shrink-0 group-open:rotate-45 transition-transform">+</span>
+              <span class="text-accent-ink shrink-0 group-open:rotate-45 transition-transform">+</span>
             </summary>
             <p class="pb-5 text-text-muted leading-relaxed">{f.a}</p>
           </details>

@@ -24,7 +24,7 @@ const { figureId, label, steps, caption, note } = Astro.props;
     </figcaption>
   )}
 
-  <div class="rounded-2xl border border-border bg-white p-5 md:p-7">
+  <div class="border-t-[5px] border-text-dark dark:border-text-light pt-5">
     {!figureId && label && (
       <span class="block text-[10px] font-mono uppercase tracking-[0.2em] text-text-muted mb-5">{label}</span>
     )}

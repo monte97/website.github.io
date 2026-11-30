@@ -1,7 +1,7 @@
 <template>
   <button
     @click="toggle"
-    class="p-1.5 rounded-lg text-text-muted hover:text-accent hover:bg-accent-subtle transition-all duration-200"
+    class="p-1.5 text-text-muted border-b-4 border-transparent hover:border-accent transition-colors duration-200"
     :aria-label="isDark ? 'Passa al tema chiaro' : 'Passa al tema scuro'"
   >
     <!-- Sun icon (visible when dark mode is active) -->

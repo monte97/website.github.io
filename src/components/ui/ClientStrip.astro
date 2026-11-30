@@ -22,11 +22,11 @@ const cols = [6, 9].includes(n) ? 'md:grid-cols-3' : [4, 8].includes(n) ? 'md:gr
 ---
 
 {visible && clients.length > 0 && (
-  <section id="clienti" class:list={['bg-base-light border-b border-border', draft && 'outline-2 outline-dashed outline-accent -outline-offset-4']} aria-label={label}>
+  <section id="clienti" class:list={['bg-base-light dark:bg-base-dark', draft && 'outline-2 outline-dashed outline-accent -outline-offset-4']} aria-label={label}>
     <div class="max-w-5xl mx-auto px-5 py-14">
-      <p class="text-center text-[13px] font-semibold uppercase tracking-[0.12em] text-[#606070]">
+      <p class="label-mono !text-text-muted text-center">
         {label}
-        {draft && <span class="ml-2 rounded bg-accent px-1.5 py-0.5 text-[10px] tracking-wider text-white align-middle">Bozza</span>}
+        {draft && <span class="ml-2 text-accent-ink align-middle">Bozza</span>}
       </p>
       <div class:list={['mt-8 grid grid-cols-2 gap-x-6 md:gap-x-12 gap-y-7 md:gap-y-9 items-center', cols]}>
         {clients.map((c) => {
@@ -37,12 +37,12 @@ const cols = [6, 9].includes(n) ? 'md:grid-cols-3' : [4, 8].includes(n) ? 'md:gr
               {c.logo && c.withName ? (
                 <>
                   <img src={c.logo} alt="" loading="lazy" class="h-[40px] md:h-[48px] w-auto flex-none" />
-                  <span class="text-lg md:text-xl font-extrabold tracking-tight text-text-dark whitespace-nowrap">{c.name}</span>
+                  <span class="text-lg md:text-xl font-black tracking-tight text-text-dark whitespace-nowrap">{c.name}</span>
                 </>
               ) : c.logo ? (
                 <img src={c.logo} alt={c.name} loading="lazy" class="w-full h-[46px] md:h-[58px] object-contain" />
               ) : (
-                <span class="text-xl font-extrabold tracking-tight text-text-dark">{c.name}</span>
+                <span class="text-xl font-black tracking-tight text-text-dark">{c.name}</span>
               )}
             </Tag>
           );

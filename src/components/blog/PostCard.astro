@@ -29,8 +29,8 @@ const displayTags = tags.slice(0, 3);
 <a href={href} class="group block h-full" data-umami-event="blog-read" data-umami-event-pillar={pillar ?? ''} data-umami-event-category={category ?? ''}>
   <Card pillar={pillar}>
     <div class="flex flex-col flex-1">
-      <div class="flex items-center gap-2 mb-3">
-        <time class="text-xs text-text-muted tabular-nums" datetime={date.toISOString()}>
+      <div class="flex items-center gap-2 mb-2">
+        <time class="label-mono !text-text-muted tabular-nums" datetime={date.toISOString()}>
           {formattedDate}
         </time>
         {pillar && (
@@ -39,10 +39,10 @@ const displayTags = tags.slice(0, 3);
           </Badge>
         )}
         {readingTime && (
-          <span class="text-xs text-text-muted">{readingTime} min</span>
+          <span class="label-mono !text-text-muted">{readingTime} min</span>
         )}
       </div>
-      <h3 class="text-base font-semibold mb-1.5 text-text-dark dark:text-text-light group-hover:text-accent transition-colors leading-snug">
+      <h3 class="text-lg font-black tracking-tight mb-1.5 text-text-dark dark:text-text-light group-hover:text-accent-ink transition-colors leading-snug">
         {title}
       </h3>
       <p class="text-text-muted text-sm line-clamp-2 leading-relaxed">
@@ -51,7 +51,7 @@ const displayTags = tags.slice(0, 3);
       {displayTags.length > 0 && (
         <div class="flex flex-wrap gap-1.5 mt-auto pt-3">
           {displayTags.map((tag) => (
-            <span class="text-[11px] text-text-muted/80 bg-text-muted/8 px-1.5 py-0.5 rounded">
+            <span class="text-[11px] text-text-muted/80">
               {tag}
             </span>
           ))}

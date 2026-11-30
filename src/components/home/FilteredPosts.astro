@@ -36,21 +36,21 @@ const featuredDate = featured?.data.date.toLocaleDateString(lang === 'it' ? 'it-
 
 ---
 
-<section class="py-20 border-t border-border/30 dark:border-border-dark/30 fade-in-section" aria-label={t.title}>
+<section class="py-20 fade-in-section" aria-label={t.title}>
   <div class="max-w-5xl mx-auto px-5">
     <div class="flex items-end justify-between mb-10">
       <SectionHeading title={t.title} subtitle={t.subtitle} />
-      <a href={lang === 'en' ? '/en/blog/' : '/blog/'} class="text-accent text-sm font-medium hover:underline underline-offset-4 shrink-0 hidden md:block">
+      <a href={lang === 'en' ? '/en/blog/' : '/blog/'} class="text-accent-ink text-sm font-medium hover:underline underline-offset-4 shrink-0 hidden md:block">
         {lang === 'it' ? 'Tutti gli articoli' : 'All posts'} &rarr;
       </a>
     </div>
 
     {/* Featured post — full width */}
     {featured && (
-      <a href={postHref(featured.id, lang)} class="group block mb-6" data-umami-event="blog-read" data-umami-event-pillar={featured.data.pillar ?? ''} data-umami-event-category={featured.data.category ?? ''}>
-        <div class="surface-link p-6">
+      <a href={postHref(featured.id, lang)} class="group block mb-10" data-umami-event="blog-read" data-umami-event-pillar={featured.data.pillar ?? ''} data-umami-event-category={featured.data.category ?? ''}>
+        <div class="surface-link pt-5">
           <div class="flex items-center gap-2 mb-3">
-            <time class="text-xs text-text-muted tabular-nums" datetime={featured.data.date.toISOString()}>
+            <time class="label-mono !text-text-muted tabular-nums" datetime={featured.data.date.toISOString()}>
               {featuredDate}
             </time>
             {featured.data.pillar && (
@@ -59,7 +59,7 @@ const featuredDate = featured?.data.date.toLocaleDateString(lang === 'it' ? 'it-
               </Badge>
             )}
           </div>
-          <h3 class="text-xl font-bold mb-2 text-text-dark dark:text-text-light group-hover:text-accent transition-colors leading-snug">
+          <h3 class="text-2xl font-black tracking-tight mb-2 text-text-dark dark:text-text-light group-hover:text-accent-ink transition-colors leading-snug">
             {featured.data.title}
           </h3>
           <p class="text-text-muted text-sm leading-relaxed">
@@ -70,7 +70,7 @@ const featuredDate = featured?.data.date.toLocaleDateString(lang === 'it' ? 'it-
     )}
 
     {/* Remaining posts — 2-col grid */}
-    <div class="grid grid-cols-1 md:grid-cols-2 gap-5 stagger-children">
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-10 stagger-children">
       {rest.map((post) => (
         <PostCard
           title={post.data.title}
@@ -85,7 +85,7 @@ const featuredDate = featured?.data.date.toLocaleDateString(lang === 'it' ? 'it-
       ))}
     </div>
     <div class="text-center mt-8 md:hidden">
-      <a href={lang === 'en' ? '/en/blog/' : '/blog/'} class="text-accent text-sm font-medium hover:underline underline-offset-4">
+      <a href={lang === 'en' ? '/en/blog/' : '/blog/'} class="text-accent-ink text-sm font-medium hover:underline underline-offset-4">
         {lang === 'it' ? 'Tutti gli articoli' : 'All posts'} &rarr;
       </a>
     </div>

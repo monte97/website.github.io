@@ -55,7 +55,7 @@ const t = lang === 'en'
       ctaPrimary: 'Prenota una discovery call',
     };
 
-const cardClass = 'flex flex-col surface-card p-6';
+const cardClass = 'flex flex-col surface-card pt-5';
 ---
 
 <BaseLayout title={t.pageTitle} description={t.pageDesc} ogImage="/og/workshop.png" lang={lang}>
@@ -64,7 +64,7 @@ const cardClass = 'flex flex-col surface-card p-6';
     <PageHero title={t.heroTitle} subtitle={t.heroSubtitle} eyebrow={t.eyebrow} variant="index" />
 
     <div class="max-w-5xl mx-auto px-5 py-12 md:py-14">
-      <div class="grid md:grid-cols-3 gap-5 items-stretch">
+      <div class="grid md:grid-cols-3 gap-10 items-stretch">
         {workshops.map((w) => {
           const Tag = lang === 'it' ? 'a' : 'div';
           return (
@@ -76,16 +76,15 @@ const cardClass = 'flex flex-col surface-card p-6';
               ]}
             >
               <p class={mono}>{w.moduleCount > 0 ? t.modules(w.moduleCount) : t.custom}</p>
-              <h2 class="mt-3 text-xl font-extrabold tracking-tight text-text-dark leading-snug group-hover:text-accent transition-colors">
+              <h2 class="mt-3 text-2xl font-black tracking-tight text-text-dark leading-snug group-hover:text-accent-ink transition-colors">
                 {lang === 'en' ? w.titleEn : w.title}
               </h2>
               <p class="mt-3 text-sm text-text-muted leading-relaxed">{lang === 'en' ? w.goalEn : w.goal}</p>
 
               {lang === 'it' && w.groups.length > 0 && (
-                <ul class="mt-5 space-y-1.5">
+                <ul class="mt-5">
                   {w.groups[w.groups.length - 1].modules.slice(0, 4).map((m) => (
-                    <li class="flex gap-2 text-sm text-text-muted">
-                      <span class="mt-2 shrink-0 w-1 h-1 rounded-full bg-accent" />
+                    <li class="border-t border-border dark:border-border-dark py-2 text-sm text-text-muted">
                       <span>{m.name}</span>
                     </li>
                   ))}
@@ -99,7 +98,7 @@ const cardClass = 'flex flex-col surface-card p-6';
               <div class="mt-auto pt-5 flex flex-wrap items-center gap-x-4 gap-y-1 border-t border-border/60 dark:border-border-dark/60">
                 <span class={mono}>{t.articles(w.postCount)}</span>
                 {w.talks.length > 0 && <span class={mono}>{t.talks(w.talks.length)}</span>}
-                {lang === 'it' && <span class="ml-auto text-accent text-sm font-semibold">Vedi &rarr;</span>}
+                {lang === 'it' && <span class="ml-auto text-accent-ink text-sm font-black">Vedi &rarr;</span>}
               </div>
             </Tag>
           );
@@ -108,18 +107,18 @@ const cardClass = 'flex flex-col surface-card p-6';
 
       {lang === 'en' && (
         <p class="mt-6 text-sm text-text-muted">
-          {t.itOnly}: <a href="/workshop/" class="text-accent hover:underline">montelli.dev/workshop</a>
+          {t.itOnly}: <a href="/workshop/" class="text-accent-ink hover:underline">montelli.dev/workshop</a>
         </p>
       )}
 
-      <section class="mt-16 pt-8 border-t border-border/70 dark:border-border-dark/70">
+      <section class="mt-16 pt-8 border-t-[5px] border-text-dark dark:border-text-light">
         <p class={mono}>{t.alsoTitle}</p>
         <ul class="mt-4 flex flex-wrap gap-x-8 gap-y-2">
           {alsoDelivered.map((d) => (
             <li class="text-sm text-text-muted">
               {d.title}
               {d.repo && (
-                <a href={d.repo} target="_blank" rel="noopener noreferrer" class="text-accent hover:underline ml-2">
+                <a href={d.repo} target="_blank" rel="noopener noreferrer" class="text-accent-ink hover:underline ml-2">
                   repository
                 </a>
               )}

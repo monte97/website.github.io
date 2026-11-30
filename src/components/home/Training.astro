@@ -30,17 +30,17 @@ const t = lang === 'en'
     };
 ---
 
-<section class="py-20 border-t border-border/30 dark:border-border-dark/30 fade-in-section" aria-label={t.eyebrow}>
+<section class="py-20 fade-in-section" aria-label={t.eyebrow}>
   <div class="max-w-5xl mx-auto px-5">
     <SectionHeading eyebrow={t.eyebrow} title={t.title} subtitle={t.intro} />
 
-    <div class="grid md:grid-cols-3 gap-4">
+    <div class="grid md:grid-cols-3 gap-10">
       {/* Le landing dei singoli workshop sono solo in italiano: in inglese
           le schede portano all'indice, che esiste in entrambe. */}
       {workshops.map((w) => (
         <a href={lang === 'en' ? '/en/workshop/' : `/workshop/${w.slug}/`}
-          class="group surface-link block p-5">
-          <h3 class="font-semibold text-text-dark dark:text-text-light leading-snug group-hover:text-accent transition-colors">
+          class="group surface-link block pt-5">
+          <h3 class="text-lg font-black tracking-tight text-text-dark dark:text-text-light leading-snug group-hover:text-accent-ink transition-colors">
             {lang === 'en' ? w.titleEn : w.title}
           </h3>
           <p class="mt-2 text-sm text-text-muted leading-relaxed line-clamp-4">{lang === 'en' ? w.goalEn : w.goal}</p>
@@ -48,8 +48,8 @@ const t = lang === 'en'
       ))}
     </div>
 
-    <p class="mt-6">
-      <a href={`${prefix}/workshop/`} class="text-sm font-semibold text-accent hover:underline">{t.all} &rarr;</a>
+    <p class="mt-8">
+      <a href={`${prefix}/workshop/`} class="text-sm font-black text-accent-ink hover:underline">{t.all} &rarr;</a>
     </p>
   </div>
 </section>

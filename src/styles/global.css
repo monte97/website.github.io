@@ -5,28 +5,41 @@
 
 /* Design tokens */
 @theme {
-  /* Palette — warm, editorial */
-  /* Dark mode: estensione approvata del sito, non definita dal DS.
-     I toni *-dark / --color-text-light sono derivati dai token chiari
-     e restano fuori dal perimetro normativo del design system. */
-  --color-base-dark: #1A1A28;
-  --color-base-light: #FAF8F5;
-  --color-surface: #F2EFE9;
-  --color-surface-dark: #242436;
-  --color-accent: #E8973A;
-  --color-accent-hover: #E5891F;
-  --color-accent-subtle: #E8973A1A;
-  --color-text-dark: #2D2D3A;
-  --color-text-light: #E8E5DE;
-  --color-text-muted: #606070;
-  --color-border: #E4DFD8;
-  --color-border-dark: #33334A;
-  --color-code-bg: #1A1A28;
-  --color-code-inline-light: #EDEAE3;
-  --color-code-inline-dark: #2A2A3C;
+  /* Palette — stile «H logo» (brand guide, 30/11/2026): bianco, navy e oro del monogramma.
+     Niente carta crema, niente nero pieno, niente rosso come accento.
+     - accent      oro del logo #DC9C49: fasce, filetti d'enfasi, blocchi e bottoni pieni (testo navy sopra)
+     - accent-ink  oro scuro #9A6520: il testo in evidenza (l'oro del logo sul bianco e' 2,4:1)
+     Dark mode: estensione del sito, fondo navy invece del nero. */
+  --color-base-dark: #1F2A44;
+  --color-base-light: #FFFFFF;
+  --color-surface: #F5F3EF;
+  --color-surface-dark: #28344F;
+  --color-accent: #DC9C49;
+  --color-accent-hover: #C88A3C;
+  --color-accent-subtle: #DC9C491F;
+  --color-accent-ink: #9A6520;
+  --color-text-dark: #1F2A44;
+  --color-text-light: #F5F3EF;
+  --color-text-muted: #4A5470;
+  --color-border: #DDE0E7;
+  --color-border-dark: #3A4766;
+  --color-code-bg: #F5F3EF;
+  --color-code-inline-light: #F5F3EF;
+  --color-code-inline-dark: #28344F;
 
-  /* Typography */
+  /* Angoli: in H i contenitori non hanno angoli arrotondati (restano i cerchi, rounded-full) */
+  --radius-xs: 0;
+  --radius-sm: 0;
+  --radius-md: 0;
+  --radius-lg: 0;
+  --radius-xl: 0;
+  --radius-2xl: 0;
+  --radius-3xl: 0;
+  --radius-4xl: 0;
+
+  /* Typography: titoli Inter 900, numeri e parole giganti Archivo Black */
   --font-sans: "Inter", system-ui, sans-serif;
+  --font-display: "Archivo Black", "Inter", system-ui, sans-serif;
   --font-mono: "JetBrains Mono", monospace;
 }
 
@@ -50,11 +63,12 @@ body {
 
 /* Muted text is darker in light mode for contrast, lighter in dark mode */
 .dark {
-  --color-text-muted: #9090A0;
+  --color-text-muted: #B8BDC9;
+  --color-accent-ink: #DC9C49;
 }
 
 :root {
-  --focus-ring: #9C5D18;
+  --focus-ring: #9A6520;
   --focus-ring-width: 2px;
   --focus-ring-offset: 2px;
 }
@@ -76,7 +90,7 @@ textarea:focus-visible {
 /* ── Selection ── */
 ::selection {
   background-color: var(--color-accent);
-  color: #fff;
+  color: #1F2A44;
 }
 
 /* ── Prose ── */
@@ -86,7 +100,6 @@ textarea:focus-visible {
 :not(pre) > code {
   background-color: var(--color-code-inline-light);
   padding: 0.15rem 0.4rem;
-  border-radius: 4px;
   font-family: var(--font-mono);
   font-size: 0.9em;
 }
@@ -96,17 +109,13 @@ textarea:focus-visible {
 }
 
 /* ── Code blocks ── */
+/* codice su fondo chiaro, senza bordo ne' banda laterale (come nelle slide H) */
 pre {
-  border-radius: 10px;
-  padding: 1.25rem;
+  padding: 1.25rem 1.5rem;
   overflow-x: auto;
   font-family: var(--font-mono);
   font-size: 0.9rem;
   line-height: 1.6;
-  border: 1px solid var(--color-border);
-}
-.dark pre {
-  border-color: var(--color-border-dark);
 }
 
 /* ── Prose: links ── */
@@ -114,29 +123,29 @@ pre {
   color: var(--color-text-dark);
   text-decoration: underline;
   text-decoration-color: var(--color-accent);
-  text-decoration-thickness: 2px;
-  text-underline-offset: 3px;
+  text-decoration-thickness: 3px;
+  text-underline-offset: 4px;
 }
 .prose a:hover {
-  color: var(--color-accent);
+  color: var(--color-accent-ink);
 }
 
 /* ── Prose: images ── */
 .prose img {
-  border-radius: 16px;
   border: 1px solid var(--color-border);
 }
 
 /* ── Prose: blockquotes (callout: scheda bianca, filetto sottile) ── */
 .prose blockquote {
-  border-left: 3px solid var(--color-accent);
+  border-left: 6px solid var(--color-accent);
   background: none;
-  padding: 0.25rem 0 0.25rem 1rem;
+  padding: 0.25rem 0 0.25rem 1.25rem;
   margin: 1.6rem 0;
   font-style: normal;
-  font-size: 17px;
+  font-size: 19px;
+  font-weight: 500;
   line-height: 1.6;
-  color: #3a3a48;
+  color: var(--color-text-dark);
 }
 .prose blockquote p:last-child { margin-bottom: 0; }
 
@@ -152,30 +161,26 @@ pre {
 }
 .prose p { margin-bottom: 1.2rem; }
 .prose li { margin-bottom: 0.4rem; }
-.prose { font-size: 18px; color: #3a3a48; }
+.prose { font-size: 18px; color: var(--color-text-dark); }
 .prose figure { margin: 2rem 0; }
 .prose figcaption { font-size: 14px; color: var(--color-text-muted); margin-top: 0.5rem; }
-.prose strong { color: var(--color-text-dark); font-weight: 700; }
+.prose strong { color: var(--color-text-dark); font-weight: 800; }
+.dark .prose, .dark .prose strong, .dark .prose blockquote { color: var(--color-text-light); }
 
 /* ── Tables ── */
 .prose table {
   width: 100%;
   border-collapse: separate;
   border-spacing: 0;
-  border: 1px solid var(--color-border);
-  border-radius: 16px;
-  overflow: hidden;
+  border-top: 5px solid var(--color-text-dark);
   font-size: 0.9rem;
-  background-color: #fff;
 }
 .prose thead th {
-  background-color: var(--color-base-light);
-  color: var(--color-text-muted);
-  font-family: var(--font-mono);
-  font-size: 0.7rem;
-  font-weight: 500;
+  color: var(--color-text-dark);
+  font-size: 0.72rem;
+  font-weight: 700;
   text-transform: uppercase;
-  letter-spacing: 0.12em;
+  letter-spacing: 0.18em;
   padding: 0.7rem 1rem;
   text-align: left;
 }
@@ -183,9 +188,7 @@ pre {
   padding: 0.6rem 1rem;
   border-top: 1px solid var(--color-border);
 }
-.prose tbody tr:hover {
-  background-color: var(--color-base-light);
-}
+
 
 /* ── Horizontal rules ── */
 .prose hr {
@@ -197,19 +200,19 @@ pre {
 
 /* ── Headings ── */
 .prose h2:not(:where(.not-prose *)) {
-  font-size: 1.875rem;
-  line-height: 1.15;
-  font-weight: 800;
-  letter-spacing: -0.02em;
+  font-size: 2rem;
+  line-height: 1.1;
+  font-weight: 900;
+  letter-spacing: -0.025em;
   color: var(--color-text-dark);
   margin-top: 2.6rem;
   margin-bottom: 0.9rem;
   scroll-margin-top: 5rem;
 }
 .prose h3:not(:where(.not-prose *)) {
-  font-size: 1.3rem;
+  font-size: 1.35rem;
   line-height: 1.25;
-  font-weight: 700;
+  font-weight: 900;
   letter-spacing: -0.01em;
   color: var(--color-text-dark);
   margin-top: 2.25rem;
@@ -230,8 +233,7 @@ pre {
   right: 0.5rem;
   padding: 0.35rem;
   border: none;
-  border-radius: 6px;
-  background-color: rgba(255, 255, 255, 0.1);
+  background-color: rgba(31, 42, 68, 0.08);
   color: var(--color-text-muted);
   cursor: pointer;
   opacity: 0;
@@ -242,17 +244,17 @@ pre {
   opacity: 1;
 }
 .copy-btn:hover {
-  background-color: rgba(255, 255, 255, 0.2);
-  color: var(--color-text-light);
+  background-color: rgba(31, 42, 68, 0.16);
+  color: var(--color-text-dark);
 }
 .copy-btn.copied {
-  color: var(--color-accent);
+  color: var(--color-accent-ink);
   opacity: 1;
 }
 
 /* Shiki dual theme — light mode gets light bg, dark mode gets dark bg */
 html:not(.dark) pre.astro-code {
-  background-color: var(--shiki-light-bg, #fff) !important;
+  background-color: var(--color-code-bg) !important;
 }
 html:not(.dark) .astro-code span {
   color: var(--shiki-light) !important;
@@ -281,18 +283,18 @@ html.dark .astro-code span {
 /* ── Pagefind theme ── */
 :root {
   --pagefind-ui-scale: 0.9;
-  --pagefind-ui-primary: #E8973A;
-  --pagefind-ui-text: #2D2D3A;
-  --pagefind-ui-background: #FAF8F5;
-  --pagefind-ui-border: #E4DFD8;
-  --pagefind-ui-border-radius: 10px;
+  --pagefind-ui-primary: #9A6520;
+  --pagefind-ui-text: #1F2A44;
+  --pagefind-ui-background: #FFFFFF;
+  --pagefind-ui-border: #DDE0E7;
+  --pagefind-ui-border-radius: 0;
   --pagefind-ui-font: "Inter", system-ui, sans-serif;
 }
 .dark {
-  --pagefind-ui-primary: #E8973A;
-  --pagefind-ui-text: #E8E5DE;
-  --pagefind-ui-background: #1A1A28;
-  --pagefind-ui-border: #33334A;
+  --pagefind-ui-primary: #DC9C49;
+  --pagefind-ui-text: #F5F3EF;
+  --pagefind-ui-background: #1F2A44;
+  --pagefind-ui-border: #3A4766;
 }
 
 /* ── Accent underline utility ── */
@@ -314,14 +316,21 @@ html.dark .astro-code span {
                     dentro c'e' un titolo che deve reagire all'hover
    ────────────────────────────────────────────────────────────────────────── */
 
+/* In H: occhielli in Inter 700 maiuscolo spaziato; i contenitori non sono riquadri
+   ma blocchi con un filetto navy spesso in alto, e quello cliccabile prende la fascia oro all'hover. */
 @utility label-mono {
-  @apply font-mono text-[11px] uppercase tracking-[0.12em] text-text-muted;
+  @apply font-sans text-[12px] font-bold uppercase tracking-[0.2em] text-text-dark dark:text-text-light;
 }
 
 @utility surface-card {
-  @apply rounded-2xl border border-border bg-white;
+  @apply border-0 border-t-[5px] border-text-dark dark:border-text-light bg-transparent;
 }
 
 @utility surface-link {
-  @apply rounded-2xl border border-border bg-white transition-all hover:border-accent hover:shadow-[0_12px_30px_rgba(45,45,58,.08)];
+  @apply border-0 border-t-[5px] border-text-dark dark:border-text-light bg-transparent transition-colors hover:border-accent;
+}
+
+/* numeri, prezzi e parole giganti */
+@utility display {
+  @apply font-display font-normal tracking-[-0.02em];
 }

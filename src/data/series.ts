@@ -357,7 +357,7 @@ export const seriesMetadata: Record<string, SeriesMeta> = {
       'Risolvere gerarchie profonde senza scrivere codice applicativo',
       'Riconoscere quando ListObjects diventa il collo di bottiglia, e come aggirarlo',
       'Ricostruire chi ha accesso, da dove e da quando, e migrare da un sistema a ruoli senza big bang',
-      'Rifare l\'audit sulla propria macchina e far decidere a un backend .NET, in shadow e poi in cutover',
+      'Rifare l\'audit sulla propria macchina e far decidere a un backend .NET, in e poi in cutover',
     ],
     cappello: {
       h2: 'Il momento in cui i ruoli smettono di bastare',
@@ -382,7 +382,7 @@ export const seriesMetadata: Record<string, SeriesMeta> = {
         'Resolve deep hierarchies without writing application code',
         'Recognize when ListObjects becomes the bottleneck, and how to work around it',
         'Reconstruct who has access, from where and since when, and migrate from roles without a big bang',
-        'Replay the audit on your own machine and let a .NET backend decide, first in shadow and then at cutover',
+        'Replay the audit on your own machine and let a .NET backend decide, first in and then at cutover',
       ],
       cappello: {
         h2: 'The moment roles stop being enough',

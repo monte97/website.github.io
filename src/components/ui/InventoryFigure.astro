@@ -23,12 +23,12 @@ const marked = items.filter((i) => i.mark).length;
     </figcaption>
   )}
 
-  <div class="rounded-2xl border border-border bg-white p-5 md:p-7">
+  <div class="border-t-[5px] border-text-dark dark:border-text-light pt-5">
     <div class="flex flex-wrap gap-2">
       {items.map((it) => (
         <span class={`inline-flex items-center rounded-lg border px-3 py-2 text-sm leading-none ${
           it.mark
-            ? 'border-accent bg-white text-accent font-semibold'
+            ? 'border-accent bg-white text-accent-ink font-semibold'
             : 'border-border bg-white text-text-muted'
         }`}>
           {it.name}
@@ -44,7 +44,7 @@ const marked = items.filter((i) => i.mark).length;
       {marked > 0 && (
         <span class="flex items-center gap-2 text-xs text-text-muted">
           <span class="w-4 h-3 rounded border border-accent bg-white shrink-0" />
-          <span><span class="font-mono font-semibold text-accent">{marked}</span> {legend?.mark ?? 'con eccezione'}</span>
+          <span><span class="font-mono font-semibold text-accent-ink">{marked}</span> {legend?.mark ?? 'con eccezione'}</span>
         </span>
       )}
     </div>

@@ -27,12 +27,12 @@ const isIndex = variant === 'index';
 ---
 
 {isIndex ? (
-  <section class="bg-base-light border-b border-border">
+  <section class="bg-base-light dark:bg-base-dark">
     <div class="max-w-5xl mx-auto px-5 py-14 md:py-16 fade-in-section">
       {eyebrow && (
-        <p class="text-[13px] font-semibold uppercase tracking-[0.12em] text-text-muted mb-4">{eyebrow}</p>
+        <p class="label-mono !text-accent-ink mb-4">{eyebrow}</p>
       )}
-      <h1 class="font-extrabold tracking-tight text-text-dark leading-[1.08] text-4xl sm:text-5xl max-w-3xl">
+      <h1 class="font-black tracking-tight text-text-dark dark:text-text-light leading-[1.02] text-5xl sm:text-6xl md:text-7xl max-w-4xl">
         {title}
       </h1>
       {subtitle && <p class="mt-5 text-lg md:text-xl text-text-muted leading-relaxed max-w-2xl">{subtitle}</p>}
@@ -41,7 +41,7 @@ const isIndex = variant === 'index';
     </div>
   </section>
 ) : (
-<section class="bg-base-light border-b border-border">
+<section class="bg-base-light dark:bg-base-dark">
   <div class:list={['mx-auto px-5 py-16 md:py-24 fade-in-section', centered ? 'max-w-3xl text-center' : 'max-w-5xl']}>
     <div class:list={[
       'flex flex-col',
@@ -54,17 +54,17 @@ const isIndex = variant === 'index';
             alt={image.alt}
             width="128"
             height="128"
-            class="w-28 h-28 md:w-32 md:h-32 rounded-full object-cover shadow-lg ring-4 ring-accent"
+            class="w-28 h-28 md:w-32 md:h-32 rounded-full object-cover ring-4 ring-accent"
           />
         </div>
       )}
 
       <div class="flex-1">
         {eyebrow && (
-          <p class="text-[13px] font-semibold uppercase tracking-[0.12em] text-text-muted mb-5">{eyebrow}</p>
+          <p class="label-mono !text-accent-ink mb-5">{eyebrow}</p>
         )}
-        <h1 class:list={['font-extrabold tracking-tight text-text-dark leading-[1.06]',
-          centered ? 'text-4xl sm:text-5xl text-balance' : 'text-4xl sm:text-5xl md:text-[3.5rem]']}>
+        <h1 class:list={['font-black tracking-tight text-text-dark dark:text-text-light leading-[1.02]',
+          centered ? 'text-5xl sm:text-6xl text-balance' : 'text-5xl sm:text-6xl md:text-7xl']}>
           {title}
         </h1>
         {subtitle && (

@@ -33,13 +33,13 @@ const {
     </figcaption>
   )}
 
-  <div class="rounded-2xl border border-border bg-white p-5 md:p-7">
+  <div class="border-t-[5px] border-text-dark dark:border-text-light pt-5">
 
     {/* intestazioni: solo da sm in su, sotto ogni cella porta la propria etichetta */}
     <div class="hidden sm:grid grid-cols-[minmax(0,7rem)_1fr_1fr] gap-x-5 mb-3">
       <span></span>
       <span class="text-[10px] font-mono uppercase tracking-[0.15em] text-text-muted/70">{beforeLabel}</span>
-      <span class="text-[10px] font-mono uppercase tracking-[0.15em] text-accent">{afterLabel}</span>
+      <span class="text-[10px] font-mono uppercase tracking-[0.15em] text-accent-ink">{afterLabel}</span>
     </div>
 
     <div class="flex flex-col gap-4 sm:gap-0">
@@ -55,7 +55,7 @@ const {
           </div>
 
           <div class="border-l-2 border-accent pl-3 sm:pl-4">
-            <span class="sm:hidden block text-[10px] font-mono uppercase tracking-[0.15em] text-accent mb-1">{afterLabel}</span>
+            <span class="sm:hidden block text-[10px] font-mono uppercase tracking-[0.15em] text-accent-ink mb-1">{afterLabel}</span>
             <span class="block text-sm text-text-dark leading-relaxed">{r.after}</span>
           </div>
         </div>

@@ -2,7 +2,7 @@
   <div>
     <button
       @click="open = true"
-      class="flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-text-muted hover:text-accent border border-transparent hover:border-border dark:hover:border-border-dark transition-all duration-200 text-sm"
+      class="flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-text-muted hover:text-accent-ink border border-transparent hover:border-border dark:hover:border-border-dark transition-all duration-200 text-sm"
       aria-label="Cerca"
     >
       <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
@@ -22,7 +22,7 @@
           @keydown.escape="close"
         >
           <div class="absolute inset-0 bg-black/40 backdrop-blur-sm"></div>
-          <div class="relative w-full max-w-lg mx-4 bg-base-light dark:bg-base-dark rounded-xl border border-border dark:border-border-dark shadow-2xl overflow-hidden">
+          <div class="relative w-full max-w-lg mx-4 bg-base-light dark:bg-base-dark border-t-[5px] border-text-dark dark:border-text-light overflow-hidden">
             <div v-if="loadError" class="p-8 text-center text-text-muted text-sm">
               <p class="mb-1">Ricerca non disponibile in dev mode.</p>
               <p class="text-xs opacity-60">

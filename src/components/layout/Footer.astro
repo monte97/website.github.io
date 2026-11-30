@@ -1,6 +1,6 @@
 ---
 /**
- * Footer scuro, come la foto in cima alla home: chiude la pagina con il logo,
+ * Footer bianco con filetto navy: chiude la pagina con il logo,
  * la frase dell'offerta, le pagine e i contatti. Workshop sta qui perche'
  * e' uscito dalla barra in alto (e' anche linkato da Servizi).
  */
@@ -48,23 +48,23 @@ const t = lang === 'en'
       vat: 'P.IVA',
     };
 
-const link = 'text-white/70 hover:text-accent transition-colors';
-const head = 'text-[12px] font-semibold uppercase tracking-[0.12em] text-white/45 mb-4';
+const link = 'text-text-dark dark:text-text-light underline decoration-transparent decoration-[3px] underline-offset-4 hover:decoration-accent transition-colors';
+const head = 'label-mono text-text-muted mb-4';
 ---
 
-<footer class="bg-[#16161d] text-white">
+<footer class="border-t-[5px] border-text-dark dark:border-text-light text-text-dark dark:text-text-light">
   <div class="max-w-5xl mx-auto px-5 pt-14 pb-8">
     <div class="grid gap-10 md:grid-cols-[1.4fr_1fr_1fr]">
       <div>
         <a href={lang === 'en' ? '/en/' : '/'} class="inline-flex items-center gap-3">
-          <span class="w-[52px] h-[44px] text-white [&_svg]:w-full [&_svg]:h-full" set:html={LogoMono} />
+          <span class="w-[52px] h-[44px] text-text-dark dark:text-text-light [&_svg]:w-full [&_svg]:h-full" set:html={LogoMono} />
           <span class="text-sm font-semibold">montelli.dev</span>
         </a>
-        <p class="mt-5 text-xl font-extrabold tracking-tight leading-snug max-w-xs">
-          {t.claim[0]}<span class="text-accent">{t.claim[1]}</span>{t.claim[2]}
+        <p class="mt-5 text-xl font-black tracking-tight leading-snug max-w-xs">
+          {t.claim[0]}<span class="text-accent-ink">{t.claim[1]}</span>{t.claim[2]}
         </p>
         <a href={calLink} target="_blank" rel="noopener noreferrer"
-          class="mt-6 inline-flex rounded-lg bg-accent px-4 py-2.5 text-sm font-semibold text-white hover:bg-accent-hover transition-colors"
+          class="mt-6 inline-flex border-4 border-accent bg-accent px-5 py-2.5 text-sm font-black text-text-dark hover:bg-accent-hover hover:border-accent-hover transition-colors"
           data-umami-event="cta-footer">{t.call}</a>
       </div>
 
@@ -85,9 +85,9 @@ const head = 'text-[12px] font-semibold uppercase tracking-[0.12em] text-white/4
       </div>
     </div>
 
-    <div class="mt-12 pt-6 border-t border-white/10 flex flex-col sm:flex-row gap-2 sm:justify-between text-xs text-white/45">
+    <div class="mt-12 pt-6 border-t border-border dark:border-border-dark flex flex-col sm:flex-row gap-2 sm:justify-between text-xs text-text-muted">
       <p>&copy; {year} Francesco Montelli &middot; {t.vat} 02726990399</p>
-      <a href="/privacy/" class="hover:text-accent transition-colors">{t.privacy}</a>
+      <a href="/privacy/" class="underline decoration-transparent decoration-[3px] underline-offset-4 hover:decoration-accent transition-colors">{t.privacy}</a>
     </div>
   </div>
 </footer>

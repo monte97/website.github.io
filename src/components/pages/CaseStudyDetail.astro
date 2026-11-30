@@ -95,12 +95,12 @@ const metaCells = [
     {/* COPERTINA */}
     <header class="mb-12">
       <p class="label-mono mb-5">
-        {d.eyebrow && <span class="text-accent">{d.eyebrow}</span>}
-        {d.eyebrow && pillarKey && <span class="mx-2 text-border">/</span>}
+        {d.eyebrow && <span class="text-accent-ink">{d.eyebrow}</span>}
+        {d.eyebrow && pillarKey && <span class="mx-2 text-text-muted">/</span>}
         {pillarKey && <span>{getPillarLabel(pillarKey)}</span>}
       </p>
 
-      <h1 class="text-4xl md:text-5xl font-extrabold tracking-tight text-text-dark text-balance leading-[1.08] mb-5">
+      <h1 class="text-5xl md:text-6xl font-black tracking-tight text-text-dark text-balance leading-[1.03] mb-5">
         {d.title}
       </h1>
       <p class="text-lg md:text-xl text-text-muted leading-relaxed max-w-2xl">{d.description}</p>
@@ -108,7 +108,7 @@ const metaCells = [
 
     {/* META: righe con filetto */}
     {metaCells.length > 0 && (
-      <dl class="border-y border-border mb-12 divide-y divide-border">
+      <dl class="border-t-[5px] border-text-dark dark:border-text-light mb-12 divide-y divide-border">
         {metaCells.map((cell) => (
           <div class="grid grid-cols-1 sm:grid-cols-[9rem_1fr] gap-1 sm:gap-6 py-4">
             <dt class="label-mono pt-1">{cell.label}</dt>
@@ -120,14 +120,14 @@ const metaCells = [
 
     {/* INDICE + PERCORSI DI LETTURA */}
     {(d.sections?.length > 0 || d.readingPaths?.length > 0) && (
-      <section class="surface-card p-6 md:p-8 mb-12">
+      <section class="surface-card pt-5 mb-12">
         {d.sections?.length > 0 && (
           <>
             <h2 class="label-mono mb-5">{t.toc}</h2>
             <ol class="divide-y divide-border mb-8">
               {d.sections.map((s: any) => (
                 <li class="flex gap-4 py-3 first:pt-0">
-                  <span class="text-xs font-mono text-accent shrink-0 pt-1 w-6">{s.n}</span>
+                  <span class="text-xs font-mono text-accent-ink shrink-0 pt-1 w-6">{s.n}</span>
                   <div>
                     <p class="font-semibold text-text-dark">{s.title}</p>
                     {s.summary && <p class="text-sm text-text-muted mt-0.5 leading-relaxed">{s.summary}</p>}
@@ -160,7 +160,7 @@ const metaCells = [
     {/* SCHEDA — vincolo / contesto / azioni / esito */}
     <div class="space-y-10 mb-12">
       {d.problem && (
-        <section class="pl-5 border-l-2 border-accent">
+        <section class="border-t-[14px] border-accent pt-4">
           <p class="label-mono mb-1.5">{t.constraint}</p>
           <p class="text-lg text-text-dark leading-relaxed">{d.problem}</p>
         </section>
@@ -168,15 +168,15 @@ const metaCells = [
 
       {d.context && (
         <section>
-          <h2 class="text-2xl font-extrabold tracking-tight text-text-dark mb-3">{t.context}</h2>
+          <h2 class="text-3xl font-black tracking-tight text-text-dark mb-3">{t.context}</h2>
           <p class="text-text-muted leading-relaxed">{d.context}</p>
         </section>
       )}
 
       {d.specs?.length > 0 && (
         <section>
-          <h2 class="text-2xl font-extrabold tracking-tight text-text-dark mb-4">{t.specs}</h2>
-          <dl class="divide-y divide-border/50 border-t border-b border-border">
+          <h2 class="text-3xl font-black tracking-tight text-text-dark mb-4">{t.specs}</h2>
+          <dl class="divide-y divide-border border-t-[5px] border-text-dark dark:border-text-light">
             {d.specs.map((sp: any) => (
               <div class="grid grid-cols-1 sm:grid-cols-[9rem_1fr] gap-1 sm:gap-5 py-3">
                 <dt class="label-mono pt-1">{sp.label}</dt>
@@ -207,11 +207,10 @@ const metaCells = [
 
       {d.actions?.length > 0 && (
         <section>
-          <h2 class="text-2xl font-extrabold tracking-tight text-text-dark mb-3">{t.actions}</h2>
-          <ul class="space-y-2">
+          <h2 class="text-3xl font-black tracking-tight text-text-dark mb-3">{t.actions}</h2>
+          <ul class="border-t-[5px] border-text-dark dark:border-text-light">
             {d.actions.map((a: string) => (
-              <li class="text-text-muted leading-relaxed flex gap-3">
-                <span class="mt-2.5 shrink-0 w-1.5 h-1.5 rounded-full bg-accent" />
+              <li class="text-text-muted leading-relaxed border-t border-border first:border-t-0 py-3">
                 <span>{a}</span>
               </li>
             ))}
@@ -221,11 +220,10 @@ const metaCells = [
 
       {resultItems.length > 0 && (
         <section>
-          <h2 class="text-2xl font-extrabold tracking-tight text-text-dark mb-3">{t.result}</h2>
-          <ul class="space-y-2">
+          <h2 class="text-3xl font-black tracking-tight text-text-dark mb-3">{t.result}</h2>
+          <ul class="border-t-[5px] border-text-dark dark:border-text-light">
             {resultItems.map((item: string) => (
-              <li class="text-text-muted leading-relaxed flex gap-3">
-                <span class="mt-2.5 shrink-0 w-1.5 h-1.5 rounded-full bg-accent" />
+              <li class="text-text-muted leading-relaxed border-t border-border first:border-t-0 py-3">
                 <span>{item}</span>
               </li>
             ))}
@@ -237,7 +235,7 @@ const metaCells = [
     {/* LE DECISIONI */}
     {d.decisions?.length > 0 && (
       <section class="mb-14">
-        <h2 class="text-2xl font-extrabold tracking-tight text-text-dark mb-6">{t.decisions}</h2>
+        <h2 class="text-3xl font-black tracking-tight text-text-dark mb-6">{t.decisions}</h2>
         <Decisions decisions={d.decisions} figureId={nextFig()} note={d.decisionsNote} lang={lang} />
       </section>
     )}
@@ -261,8 +259,8 @@ const metaCells = [
     {/* CORPO */}
     {project.body && project.body.trim().length > 0 && (
       <article class="prose prose-lg max-w-none
-        prose-headings:tracking-tight prose-headings:text-text-dark prose-p:text-text-muted prose-strong:text-text-dark prose-a:text-accent
-        prose-h2:text-2xl prose-h2:font-extrabold prose-h2:mt-12 prose-h2:mb-4
+        prose-headings:tracking-tight prose-headings:text-text-dark prose-p:text-text-muted prose-strong:text-text-dark prose-a:text-accent-ink
+        prose-h2:text-2xl prose-h2:font-black prose-h2:mt-12 prose-h2:mb-4
         prose-h3:text-lg prose-h3:font-semibold prose-h3:mt-8 prose-h3:mb-3">
         {bodyParts.length === 0 && <Content />}
         {bodyParts.map((part) => (
@@ -301,13 +299,13 @@ const metaCells = [
     {/* SCHERMATE */}
     {d.shots?.length > 0 && (
       <section class="mt-14">
-        <h2 class="text-2xl font-extrabold tracking-tight text-text-dark mb-5">{t.shots}</h2>
+        <h2 class="text-3xl font-black tracking-tight text-text-dark mb-5">{t.shots}</h2>
         {d.shotsNote && <p class="text-text-muted leading-relaxed mb-6 max-w-2xl">{d.shotsNote}</p>}
         <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
           {d.shots.map((sh: any) => (
             <figure>
               <img src={sh.src} alt={sh.caption} loading="lazy"
-                class="w-full rounded-xl border border-border bg-surface" />
+                class="w-full border border-border" />
               <figcaption class="label-mono mt-2 leading-relaxed">{sh.caption}</figcaption>
             </figure>
           ))}
@@ -317,12 +315,12 @@ const metaCells = [
 
     {/* COSA RESTA APERTO */}
     {d.openItems?.length > 0 && (
-      <section class="mt-14 surface-card p-6 md:p-7">
+      <section class="mt-14 surface-card pt-5">
         <h2 class="label-mono mb-4">{t.open}</h2>
-        <ul class="space-y-2">
+        <ul class="border-t-[5px] border-text-dark dark:border-text-light">
           {d.openItems.map((it: string) => (
-            <li class="text-text-muted leading-relaxed flex gap-2 text-sm">
-              <span class="mt-2 shrink-0 w-1.5 h-1.5 rounded-full bg-border"></span><span>{it}</span>
+            <li class="text-text-muted leading-relaxed border-t border-border first:border-t-0 py-3 text-sm">
+              <span>{it}</span>
             </li>
           ))}
         </ul>
@@ -331,15 +329,15 @@ const metaCells = [
 
     {/* TESI */}
     {d.thesis && (
-      <blockquote class="mt-14 pl-6 border-l-2 border-accent">
-        <p class="text-xl md:text-2xl font-extrabold tracking-tight text-text-dark leading-snug text-balance">
+      <blockquote class="mt-14 border-t-[14px] border-accent pt-5">
+        <p class="text-xl md:text-3xl font-black tracking-tight text-text-dark leading-snug text-balance">
           {d.thesis}
         </p>
       </blockquote>
     )}
 
     {d.links?.blog && (
-      <a href={d.links.blog} class="inline-flex items-center gap-2 mt-10 px-4 py-2 rounded-full border border-border bg-white text-sm font-semibold hover:border-accent hover:text-accent transition-colors">
+      <a href={d.links.blog} class="inline-flex items-center gap-2 mt-10 px-6 py-3 border-4 border-text-dark dark:border-text-light text-sm font-black hover:border-accent transition-colors">
         {t.related} &rarr;
       </a>
     )}

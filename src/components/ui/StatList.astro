@@ -21,15 +21,15 @@ interface Props {
 const { items, class: extra = '' } = Astro.props;
 ---
 
-<dl class:list={['surface-card p-5 space-y-4', extra]}>
+<dl class:list={['surface-card pt-5 space-y-4', extra]}>
   {items.map((s, i) => (
     <>
-      {i > 0 && <div class="border-t border-border/70" />}
+      {i > 0 && <div class="border-t border-border dark:border-border-dark" />}
       <div>
         <dt class:list={[
-          s.small ? 'text-sm font-semibold text-text-dark' : 'text-2xl font-bold text-text-dark',
+          s.small ? 'text-sm font-black text-text-dark dark:text-text-light' : 'display text-3xl text-text-dark dark:text-text-light',
         ]}>{s.value}</dt>
-        <dd class="text-xs text-text-muted uppercase tracking-wide">{s.label}</dd>
+        <dd class="label-mono !text-text-muted">{s.label}</dd>
       </div>
     </>
   ))}

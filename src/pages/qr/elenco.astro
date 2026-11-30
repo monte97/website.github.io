@@ -42,20 +42,20 @@ const cards = await Promise.all(
 <BaseLayout title="Elenco QR">
   <Header lang="it" />
   <main class="max-w-4xl mx-auto px-4 py-12">
-    <h1 class="text-2xl font-bold text-text-dark dark:text-text-light mb-2">QR disponibili</h1>
+    <h1 class="text-4xl font-black tracking-tight text-text-dark dark:text-text-light mb-2">QR disponibili</h1>
     <p class="text-text-muted text-sm mb-10">
       {cards.length} QR, generati da <code>src/data/qr-events.ts</code>. Per aggiungerne uno: skill <code>add-qr-event</code>.
     </p>
 
     <ul class="flex flex-col gap-6">
       {cards.map((c) => (
-        <li class="flex flex-col sm:flex-row gap-6 rounded-2xl border border-border dark:border-border-dark p-6">
+        <li class="flex flex-col sm:flex-row gap-6 border-t-[5px] border-text-dark dark:border-text-light pt-5">
           <div class="shrink-0 w-40 self-center sm:self-start">
             <div class="bg-white rounded-lg p-2" set:html={c.svg} />
             <a
               href={c.download}
               download={`qr-${c.url.replace(`${SITE}/`, '').replace(/\/$/, '').replace(/\//g, '-')}.svg`}
-              class="block text-center text-xs text-accent mt-2 hover:underline"
+              class="block text-center text-xs text-accent-ink mt-2 hover:underline"
             >
               Scarica SVG
             </a>
@@ -63,7 +63,7 @@ const cards = await Promise.all(
 
           <div class="min-w-0 flex-1">
             <h2 class="text-lg font-semibold text-text-dark dark:text-text-light">{c.title}</h2>
-            <a href={c.url} class="text-sm text-accent break-all hover:underline">{c.url}</a>
+            <a href={c.url} class="text-sm text-accent-ink break-all hover:underline">{c.url}</a>
 
             <p class="text-xs uppercase tracking-wide text-text-muted mt-4 mb-1">Sulla pagina</p>
             <p class="text-sm text-text-muted">Contatti: {c.contact.join(', ')}</p>
@@ -75,7 +75,7 @@ const cards = await Promise.all(
                   return (
                     <li class="text-sm">
                       <span class="font-medium text-text-dark dark:text-text-light">{l.label}</span>
-                      <a href={l.href} class="block text-accent break-all hover:underline">{l.href}</a>
+                      <a href={l.href} class="block text-accent-ink break-all hover:underline">{l.href}</a>
                       {talk && (
                         <span class="block text-text-muted">
                           Talk: «{talk.title.it}», {talk.event}, {talk.date} ({talk.status})

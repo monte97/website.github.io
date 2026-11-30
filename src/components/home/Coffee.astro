@@ -48,26 +48,26 @@ const text = {
 const t = text[lang];
 ---
 
-<section id="contatti" class="scroll-mt-16 py-20 md:py-24 bg-surface dark:bg-surface-dark" aria-label={t.h}>
+<section id="contatti" class="scroll-mt-16 py-20 md:py-24 bg-base-light dark:bg-base-dark" aria-label={t.h}>
   <div class="max-w-5xl mx-auto px-5">
-    <h2 class="text-3xl md:text-[2.75rem] font-extrabold tracking-tight text-text-dark dark:text-text-light">{title ?? t.h}</h2>
+    <h2 class="text-4xl md:text-5xl font-black tracking-tight text-text-dark dark:text-text-light">{title ?? t.h}</h2>
     {lead
       ? <p class="mt-3 max-w-2xl text-lg text-text-muted leading-relaxed">{lead}</p>
-      : <p class="mt-3 max-w-2xl text-lg text-text-muted leading-relaxed">{t.pre}<strong class="text-accent font-bold">{t.em}</strong>.</p>}
+      : <p class="mt-3 max-w-2xl text-lg text-text-muted leading-relaxed">{t.pre}<strong class="text-accent-ink font-bold">{t.em}</strong>.</p>}
     <slot />
 
-    <div class="mt-10 grid md:grid-cols-4 border-y border-border dark:border-border-dark">
+    <div class="mt-10 grid md:grid-cols-4 border-t-[5px] border-text-dark dark:border-text-light">
       {t.ways.map((w, i) => (
         <div class:list={['flex flex-col py-6 md:px-5', i > 0 ? 'border-t md:border-t-0 md:border-l border-border dark:border-border-dark' : 'md:pl-0']}>
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="h-7 w-7 text-accent" set:html={icons[w.i as keyof typeof icons]} aria-hidden="true"></svg>
-          <p class="mt-3.5 font-bold text-text-dark dark:text-text-light">{w.b}</p>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="h-7 w-7 text-accent-ink" set:html={icons[w.i as keyof typeof icons]} aria-hidden="true"></svg>
+          <p class="mt-3.5 font-black text-text-dark dark:text-text-light">{w.b}</p>
           <p class="mt-1 text-[15px] text-text-muted leading-snug flex-1">{w.d}</p>
           <a
             href={w.href}
             {...(w.href.startsWith('http') ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
             class:list={[
-              'mt-3.5 text-[15px] font-semibold',
-              w.primary ? 'self-start rounded-lg bg-accent px-4 py-2.5 text-white hover:bg-accent-hover transition-colors' : 'text-accent hover:underline break-all',
+              'mt-3.5 text-[15px] font-bold',
+              w.primary ? 'self-start border-4 border-accent bg-accent px-5 py-2 font-black text-text-dark hover:bg-accent-hover hover:border-accent-hover transition-colors' : 'text-accent-ink hover:underline break-all',
             ]}
             data-umami-event={w.ev}
           >{w.l}</a>

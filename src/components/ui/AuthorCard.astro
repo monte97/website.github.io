@@ -26,18 +26,18 @@ const t = lang === 'en'
 ---
 
 {variant === 'row' ? (
-  <div class:list={['flex gap-4 items-start py-6 border-y border-border', extra]}>
+  <div class:list={['flex gap-4 items-start py-6 border-y border-border dark:border-border-dark', extra]}>
     <img src={author.image} alt={author.name} width="56" height="56" loading="lazy" decoding="async" class="w-14 h-14 rounded-full object-cover shrink-0" />
     <div>
       <div class="font-semibold text-text-dark">{author.name}</div>
       <p class="text-[15px] text-text-muted leading-relaxed mt-1 mb-2">{author.bio[lang]}</p>
       {linkedin && (
-        <a href={author.linkedin} target="_blank" rel="noopener noreferrer" class="text-[15px] font-semibold text-accent hover:underline">{t.follow} &rarr;</a>
+        <a href={author.linkedin} target="_blank" rel="noopener noreferrer" class="text-[15px] font-semibold text-accent-ink hover:underline">{t.follow} &rarr;</a>
       )}
     </div>
   </div>
 ) : (
-<div class:list={['surface-card p-5', extra]}>
+<div class:list={['surface-card pt-5', extra]}>
   <div class="flex items-center gap-3 mb-3">
     <img
       src={author.image}
@@ -61,7 +61,7 @@ const t = lang === 'en'
       href={author.linkedin}
       target="_blank"
       rel="noopener noreferrer"
-      class="block w-full text-center mt-4 px-4 py-2 rounded-lg border-[1.5px] border-text-dark/80 text-text-dark text-sm font-semibold hover:border-accent hover:text-accent transition-colors"
+      class="block w-full text-center mt-4 px-4 py-2 border-4 border-text-dark dark:border-text-light text-text-dark dark:text-text-light text-sm font-black hover:border-accent transition-colors"
     >
       {t.follow}
     </a>

@@ -5,7 +5,7 @@
         v-for="(src, i) in images"
         :key="i"
         type="button"
-        :class="['block overflow-hidden rounded-2xl border border-border bg-surface focus:outline-none focus:ring-2 focus:ring-accent', i === 0 ? 'col-span-2 sm:col-span-3' : '']"
+        :class="['block overflow-hidden focus:outline-none focus:ring-2 focus:ring-accent', i === 0 ? 'col-span-2 sm:col-span-3' : '']"
         @click="open(i)"
       >
         <img :src="src" :alt="`${title} - foto ${i + 1}`" :loading="i === 0 ? 'eager' : 'lazy'" :class="['w-full object-cover hover:opacity-90 transition-opacity', i === 0 ? 'aspect-[4/3] sm:aspect-[16/9] object-[50%_35%]' : 'aspect-[4/3]']" />

@@ -67,14 +67,14 @@ const linkLabel: Record<LinkKey, string> = {
 ---
 
 <PageLayout title={talk.title[lang]} description={talk.abstract[lang].split("\n\n")[0]} ogImage="/og/talks.png" lang={lang}>
-  <a href={`${prefix}/talks/`} class="inline-block text-sm font-semibold text-accent hover:underline mb-8">&larr; {t.back}</a>
+  <a href={`${prefix}/talks/`} class="inline-block text-sm font-semibold text-accent-ink hover:underline mb-8">&larr; {t.back}</a>
 
   <header class="mb-10">
-    <p class="label-mono !text-accent font-bold">
+    <p class="label-mono !text-accent-ink font-bold">
       {talk.event} &middot; {fmtDate(talk.date)} &middot; {talk.location}
       {talk.status === 'upcoming' && <span> &middot; {t.upcoming}</span>}
     </p>
-    <h1 class="text-3xl sm:text-4xl md:text-5xl font-extrabold tracking-tight leading-[1.1] text-text-dark mt-4 max-w-4xl">
+    <h1 class="text-4xl sm:text-5xl md:text-6xl font-black tracking-tight leading-[1.05] text-text-dark mt-4 max-w-4xl">
       {talk.title[lang]}
     </h1>
     <TalkLanguage language={talk.language} lang={lang} class="mt-5" />
@@ -92,23 +92,23 @@ const linkLabel: Record<LinkKey, string> = {
       {talk.recap && (
         <p>
           {talk.recap[lang]}{' '}
-          <a href={talk.recap.url} target="_blank" rel="noopener noreferrer" class="font-semibold text-text-dark underline decoration-accent underline-offset-4 hover:text-accent transition-colors">{talk.recap.title}</a>
+          <a href={talk.recap.url} target="_blank" rel="noopener noreferrer" class="font-semibold text-text-dark underline decoration-accent underline-offset-4 hover:text-accent-ink transition-colors">{talk.recap.title}</a>
         </p>
       )}
     </div>
 
     {talk.links && (
       <aside class="md:pt-1">
-        <ul class="border-y border-border divide-y divide-border md:sticky md:top-24">
+        <ul class="border-t-[5px] border-text-dark divide-y divide-border md:sticky md:top-24">
           {linkOrder.map((key) => {
             const href = talk.links?.[key];
             if (!href) return null;
             const external = href.startsWith('http');
             return (
               <li>
-                <a href={href} target={external ? '_blank' : undefined} rel={external ? 'noopener noreferrer' : undefined} class="group flex items-center justify-between gap-3 py-3.5 font-semibold text-text-dark hover:text-accent transition-colors">
+                <a href={href} target={external ? '_blank' : undefined} rel={external ? 'noopener noreferrer' : undefined} class="group flex items-center justify-between gap-3 py-3.5 font-semibold text-text-dark hover:text-accent-ink transition-colors">
                   {linkLabel[key]}
-                  <span class="text-accent" aria-hidden="true">&rarr;</span>
+                  <span class="text-accent-ink" aria-hidden="true">&rarr;</span>
                 </a>
               </li>
             );

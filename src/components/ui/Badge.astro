@@ -9,9 +9,9 @@ interface Props {
 
 const { pillar, class: className = '' } = Astro.props;
 
-const style = pillar ? pillarStyles[pillar].badge : 'bg-text-muted/10 text-text-muted';
+const style = pillar ? pillarStyles[pillar].badge : 'label-mono !text-text-muted';
 ---
 
-<span class:list={['inline-flex items-center px-2 py-0.5 rounded text-xs font-medium tracking-wide', style, className]}>
+<span class:list={['inline-flex items-center', style, className]}>
   <slot />
 </span>

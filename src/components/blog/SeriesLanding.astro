@@ -70,18 +70,18 @@ const pillarLabel = getPillarLabel(meta.pillar);
 
   <main>
     <!-- ── Hero ── -->
-    <section class="bg-base-light border-b border-border">
+    <section class="bg-base-light dark:bg-base-dark">
       <div class="max-w-5xl mx-auto px-5 py-14 md:py-16">
         <nav class="flex items-center gap-2 label-mono mb-6" aria-label="Breadcrumb">
-          <a href={blogHref} class="hover:text-accent transition-colors">Blog</a>
+          <a href={blogHref} class="hover:text-accent-ink transition-colors">Blog</a>
           <span>/</span>
           <span>{pillarLabel}</span>
         </nav>
 
         <div class="grid lg:grid-cols-[1fr_auto] gap-10 items-start">
           <div>
-            <p class="label-mono !text-accent mb-4">{t.serie} · {publishedArticles.length} {t.articoli}</p>
-            <h1 class="text-4xl sm:text-5xl font-extrabold tracking-tight text-text-dark leading-[1.08] max-w-3xl">
+            <p class="label-mono !text-accent-ink mb-4">{t.serie} · {publishedArticles.length} {t.articoli}</p>
+            <h1 class="text-5xl sm:text-6xl md:text-7xl font-black tracking-tight text-text-dark dark:text-text-light leading-[1.02] max-w-4xl">
               {meta.title}
             </h1>
             <p class="mt-5 text-lg md:text-xl text-text-muted leading-relaxed max-w-2xl">
@@ -89,17 +89,17 @@ const pillarLabel = getPillarLabel(meta.pillar);
             </p>
           </div>
 
-          <div class="lg:min-w-[220px] surface-card p-5 space-y-4">
+          <div class="lg:min-w-[220px] surface-card pt-5 space-y-4">
             <div>
-              <div class="text-3xl font-extrabold tracking-tight text-text-dark">{publishedArticles.length}</div>
+              <div class="display text-3xl text-text-dark dark:text-text-light">{publishedArticles.length}</div>
               <div class="label-mono">{t.pubblicati}</div>
             </div>
-            <div class="border-t border-border" />
+            <div class="border-t border-border dark:border-border-dark" />
             <div>
-              <div class="text-3xl font-extrabold tracking-tight text-text-dark">{totalReadingTime}</div>
+              <div class="display text-3xl text-text-dark dark:text-text-light">{totalReadingTime}</div>
               <div class="label-mono">{t.minuti}</div>
             </div>
-            <div class="border-t border-border" />
+            <div class="border-t border-border dark:border-border-dark" />
             <div>
               <div class="text-sm font-bold text-text-dark">{meta.level}</div>
               <div class="label-mono">{t.livello}</div>
@@ -113,7 +113,7 @@ const pillarLabel = getPillarLabel(meta.pillar);
 
       <div>
         <section class="mb-14 max-w-2xl">
-          <h2 class="text-2xl md:text-3xl font-extrabold tracking-tight text-text-dark mb-5 leading-tight">
+          <h2 class="text-3xl md:text-4xl font-black tracking-tight text-text-dark dark:text-text-light mb-5 leading-tight">
             {meta.cappello.h2}
           </h2>
           <div class="space-y-4 text-text-muted leading-relaxed">
@@ -123,13 +123,13 @@ const pillarLabel = getPillarLabel(meta.pillar);
         </section>
 
         <section class="mb-14">
-          <h2 class="text-2xl md:text-3xl font-extrabold tracking-tight text-text-dark mb-5">
+          <h2 class="text-3xl md:text-4xl font-black tracking-tight text-text-dark dark:text-text-light mb-5">
             {t.imparerai}
           </h2>
-          <ul class="border-t border-border">
+          <ul class="border-t-[5px] border-text-dark dark:border-text-light">
             {meta.learningGoals.map(goal => (
-              <li class="flex items-start gap-3 py-3 border-b border-border">
-                <span class="text-accent font-bold shrink-0" aria-hidden="true">&check;</span>
+              <li class="flex items-start gap-3 py-3 border-b border-border dark:border-border-dark">
+                <span class="text-accent-ink font-bold shrink-0" aria-hidden="true">&check;</span>
                 <span class="text-text-muted leading-relaxed">{goal}</span>
               </li>
             ))}
@@ -137,11 +137,11 @@ const pillarLabel = getPillarLabel(meta.pillar);
         </section>
 
         <section>
-          <h2 class="text-2xl md:text-3xl font-extrabold tracking-tight text-text-dark mb-6">
+          <h2 class="text-3xl md:text-4xl font-black tracking-tight text-text-dark dark:text-text-light mb-6">
             {t.elenco}
           </h2>
 
-          <ol class="space-y-3">
+          <ol class="space-y-8">
             {articles.map((post, i) => {
               const isDraft = post.data.draft;
               const readTime = estimateReadingTime(post.body);
@@ -151,7 +151,7 @@ const pillarLabel = getPillarLabel(meta.pillar);
               return (
                 <li>
                   {isDraft ? (
-                    <div class="flex gap-4 p-5 surface-card opacity-50 cursor-not-allowed">
+                    <div class="flex gap-4 pt-5 surface-card opacity-50 cursor-not-allowed">
                       <span class="label-mono pt-1 shrink-0">{num}</span>
                       <div class="flex-1 min-w-0">
                         <div class="flex items-center gap-2 mb-1">
@@ -162,11 +162,11 @@ const pillarLabel = getPillarLabel(meta.pillar);
                       </div>
                     </div>
                   ) : (
-                    <a href={href} class="group surface-link flex gap-4 p-5">
-                      <span class="label-mono !text-accent pt-1 shrink-0">{num}</span>
+                    <a href={href} class="group surface-link flex gap-4 pt-5">
+                      <span class="label-mono !text-accent-ink pt-1 shrink-0">{num}</span>
                       <div class="flex-1 min-w-0">
                         <div class="flex items-start justify-between gap-3 mb-1">
-                          <span class="font-bold text-text-dark group-hover:text-accent transition-colors leading-snug">
+                          <span class="font-bold text-text-dark group-hover:text-accent-ink transition-colors leading-snug">
                             {post.data.title}
                           </span>
                           <span class="label-mono shrink-0 pt-1">{readTime} min</span>
@@ -185,9 +185,9 @@ const pillarLabel = getPillarLabel(meta.pillar);
       </div>
 
       <aside class="space-y-6 lg:sticky lg:top-6">
-        <div class="surface-card p-6">
-          <p class="label-mono !text-accent mb-3">{t.servizio}</p>
-          <h3 class="text-xl font-extrabold tracking-tight text-text-dark mb-3 leading-snug">
+        <div class="surface-card pt-5">
+          <p class="label-mono !text-accent-ink mb-3">{t.servizio}</p>
+          <h3 class="text-xl font-black tracking-tight text-text-dark mb-3 leading-snug">
             {meta.serviceCTA}
           </h3>
           <p class="text-sm text-text-muted leading-relaxed mb-5">
@@ -195,13 +195,13 @@ const pillarLabel = getPillarLabel(meta.pillar);
           </p>
           <a
             href={meta.serviceHref}
-            class="block w-full text-center px-4 py-3 rounded-lg bg-accent text-white text-sm font-semibold hover:bg-accent-hover transition-colors"
+            class="block w-full text-center px-6 py-3 border-4 border-accent bg-accent text-text-dark text-sm font-black hover:bg-accent-hover hover:border-accent-hover transition-colors"
           >
             {t.scopri} &rarr;
           </a>
           <a
             href="mailto:francesco@montelli.dev"
-            class="block w-full text-center mt-2 px-4 py-2.5 text-sm font-medium text-text-muted hover:text-accent transition-colors"
+            class="block w-full text-center mt-2 px-4 py-2.5 text-sm font-medium text-text-muted hover:text-accent-ink transition-colors"
           >
             {t.scrivimi}
           </a>

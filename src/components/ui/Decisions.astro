@@ -18,13 +18,13 @@ const t = lang === 'en'
   )}
 
   {/* Tabella — da md in su */}
-  <div class="hidden md:block overflow-x-auto rounded-2xl border border-border">
+  <div class="hidden md:block overflow-x-auto border-t-[5px] border-text-dark dark:border-text-light">
     <table class="w-full text-sm border-collapse">
       <thead>
         <tr class="border-b border-border">
-          <th class="text-left font-mono text-[10px] uppercase tracking-[0.15em] text-text-muted px-4 py-3 w-[18%]">{t.fork}</th>
-          <th class="text-left font-mono text-[10px] uppercase tracking-[0.15em] text-accent px-4 py-3 w-[41%]">{t.chosen}</th>
-          <th class="text-left font-mono text-[10px] uppercase tracking-[0.15em] text-text-muted px-4 py-3 w-[41%]">{t.rejected}</th>
+          <th class="text-left label-mono !text-text-muted px-4 py-3 w-[18%]">{t.fork}</th>
+          <th class="text-left label-mono !text-accent-ink px-4 py-3 w-[41%]">{t.chosen}</th>
+          <th class="text-left label-mono !text-text-muted px-4 py-3 w-[41%]">{t.rejected}</th>
         </tr>
       </thead>
       <tbody>
@@ -48,16 +48,16 @@ const t = lang === 'en'
   {/* Card impilate — sotto md */}
   <div class="md:hidden space-y-6">
     {decisions.map((d) => (
-      <div class="rounded-xl border border-border p-4">
-        <p class="font-mono text-[10px] uppercase tracking-[0.15em] text-text-muted mb-2">{t.fork}</p>
-        <h3 class="font-bold text-text-dark mb-3">{d.title}</h3>
+      <div class="border-t-[5px] border-text-dark dark:border-text-light pt-4">
+        <p class="label-mono !text-text-muted mb-2">{t.fork}</p>
+        <h3 class="font-black text-text-dark dark:text-text-light mb-3">{d.title}</h3>
         <div class="pl-3 border-l-2 border-accent mb-3">
-          <span class="block font-mono text-[10px] uppercase tracking-[0.15em] text-accent">{t.chosen}</span>
+          <span class="block label-mono !text-accent-ink">{t.chosen}</span>
           <span class="block font-semibold text-text-dark text-sm mt-1">{d.chosen}</span>
           {d.chosenWhy && <span class="block text-text-muted text-xs mt-1 leading-relaxed">{d.chosenWhy}</span>}
         </div>
         <div class="pl-3 border-l-2 border-border">
-          <span class="block font-mono text-[10px] uppercase tracking-[0.15em] text-text-muted">{t.rejected}</span>
+          <span class="block label-mono !text-text-muted">{t.rejected}</span>
           <span class="block text-text-muted text-sm mt-1">{d.rejected}</span>
           {d.appeal && <span class="block text-text-muted/80 text-xs italic mt-1 leading-relaxed">{d.appeal}</span>}
         </div>

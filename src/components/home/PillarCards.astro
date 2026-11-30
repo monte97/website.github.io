@@ -71,19 +71,18 @@ const t = text[lang];
   <div class="max-w-5xl mx-auto px-5">
     <SectionHeading eyebrow={t.eyebrow} title={t.title} subtitle={t.intro} class="mb-10" />
 
-    <div class="grid grid-cols-1 md:grid-cols-3 gap-5 stagger-children">
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-10 stagger-children">
       {t.cards.map((card) => {
         const c = pillarStyles[card.key];
         return (
           <div
             class:list={[
-              'surface-card border-l-[3px] p-6',
-              c.borderLeft,
+              'surface-card pt-5',
             ]}
           >
             <div class="flex items-baseline gap-3 mb-3">
-              <span class={`text-sm font-mono ${c.text}`}>{card.order}</span>
-              <h3 class={`text-lg font-bold ${c.text}`}>{card.title}</h3>
+              <span class="display text-3xl text-accent-ink">{card.order}</span>
+              <h3 class={`text-xl font-black tracking-tight ${c.text}`}>{card.title}</h3>
             </div>
             <p class="text-text-muted text-sm leading-relaxed">
               {card.body}
@@ -96,7 +95,7 @@ const t = text[lang];
     <div class="mt-10">
       <a
         href={lang === 'en' ? '/en/services/' : '/servizi/'}
-        class="text-accent font-medium hover:underline inline-flex items-baseline gap-1"
+        class="text-accent-ink font-black hover:underline inline-flex items-baseline gap-1"
       >
         {t.cta}
       </a>

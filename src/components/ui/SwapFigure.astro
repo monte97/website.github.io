@@ -41,7 +41,7 @@ const y = (i: number) => top + i * (boxH + gap);
     </figcaption>
   )}
 
-  <div class="rounded-2xl border border-border bg-white p-4 md:p-6 overflow-x-auto">
+  <div class="border-t-[5px] border-text-dark dark:border-text-light pt-5 overflow-x-auto">
     <svg viewBox={`0 0 ${W} ${H}`} width="100%" role="img"
       aria-label={`${requestedLabel}: ${requested.join(', ')}. ${receivedLabel} in ordine diverso.`}
       class="min-w-[520px]">
@@ -59,7 +59,7 @@ const y = (i: number) => top + i * (boxH + gap);
                 ${rightX - 60} ${y(slot) + boxH / 2},
                 ${rightX} ${y(slot) + boxH / 2}`}
           fill="none" stroke="currentColor" stroke-width="1.5"
-          class={from === slot ? 'text-border' : 'text-accent'}
+          class={from === slot ? 'text-border' : 'text-accent-ink'}
           opacity={from === slot ? '0.5' : '0.85'} />
       ))}
 

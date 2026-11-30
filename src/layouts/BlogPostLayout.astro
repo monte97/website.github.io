@@ -134,56 +134,56 @@ const t = lang === 'en'
 <BaseLayout title={title} seoTitle={seoTitle} description={description} ogImage={ogImage} lang={lang} type="article" publishedTime={date} alternateUrl={alternateUrl} author="Francesco Montelli" jsonLd={blogPostingJsonLd}>
   <Header lang={lang} altHref={alternateUrl ?? null} />
 
-  <header class="bg-[#16161d] text-white">
+  <header class="bg-base-light dark:bg-base-dark text-text-dark dark:text-text-light">
     <div class:list={['max-w-[1080px] mx-auto px-5 pt-10 pb-12 md:pt-14 md:pb-14 grid gap-10 md:items-end', hasRight ? 'md:grid-cols-[1.3fr_0.7fr] md:gap-12' : '']}>
       <div class="min-w-0">
-        <nav aria-label="Breadcrumb" class="text-xs text-white/55 mb-6">
+        <nav aria-label="Breadcrumb" class="text-xs text-text-muted mb-6">
           <ol class="flex flex-wrap items-center gap-x-2 gap-y-1">
             {breadcrumbs.map((b, i) => (
               <>
                 {i > 0 && <li aria-hidden="true" class="opacity-50">/</li>}
-                <li><a href={b.href} class="hover:text-accent transition-colors">{b.label}</a></li>
+                <li><a href={b.href} class="underline decoration-transparent decoration-[3px] underline-offset-4 hover:decoration-accent transition-colors">{b.label}</a></li>
               </>
             ))}
           </ol>
         </nav>
-        <p class="text-[13px] font-semibold uppercase tracking-[0.08em] text-white/60">
-          {pillar && <span class="text-accent">{getPillarLabel(pillar, lang)}</span>}
+        <p class="label-mono !text-text-muted">
+          {pillar && <span class="!text-accent-ink">{getPillarLabel(pillar, lang)}</span>}
           {pillar && ' · '}
           <time datetime={date.toISOString()}>{formattedDate}</time>
           {readingTime && ` · ${readingTime} min`}
         </p>
-        <h1 class="mt-3.5 mb-4 text-[34px] md:text-[50px] font-extrabold leading-[1.07] tracking-[-0.03em] text-white">{title}</h1>
-        {description && <p class="text-lg md:text-xl leading-normal text-[#cfcdd6]">{description}</p>}
+        <h1 class="mt-3.5 mb-4 text-[38px] md:text-[60px] font-black leading-[1.03] tracking-[-0.03em] text-text-dark dark:text-text-light">{title}</h1>
+        {description && <p class="text-lg md:text-xl leading-normal text-text-muted">{description}</p>}
       </div>
 
       {talk && (
         <div class="min-w-0">
-          {talkPhoto && <img src={talkPhoto} alt="" class="w-full aspect-[4/3] object-cover rounded-2xl" loading="eager" />}
+          {talkPhoto && <img src={talkPhoto} alt="" class="w-full aspect-[4/3] object-cover" loading="eager" />}
           {!talkPhoto && talkLogo && (
-            <span class="inline-flex rounded-lg bg-white px-3 py-2 mb-3"><img src={talkLogo} alt={talk.event} class="h-6 w-auto max-w-[160px] object-contain" /></span>
+            <span class="inline-flex bg-white px-3 py-2 mb-3 border border-border"><img src={talkLogo} alt={talk.event} class="h-6 w-auto max-w-[160px] object-contain" /></span>
           )}
-          <p class="text-[13px] text-white/70 mt-2 leading-relaxed">
-            <b class="text-accent">{t.stage}</b> · {talk.event} ·{' '}
-            <a href={`${prefix}/talks/${talk.slug}/`} class="underline hover:text-accent">{t.talk}</a>
-            {talk.links?.slides && <> · <a href={talk.links.slides} target="_blank" rel="noopener noreferrer" class="underline hover:text-accent">{t.slides}</a></>}
+          <p class="text-[13px] text-text-muted mt-2 leading-relaxed">
+            <b class="text-accent-ink">{t.stage}</b> · {talk.event} ·{' '}
+            <a href={`${prefix}/talks/${talk.slug}/`} class="underline decoration-accent decoration-2 hover:text-accent-ink">{t.talk}</a>
+            {talk.links?.slides && <> · <a href={talk.links.slides} target="_blank" rel="noopener noreferrer" class="underline decoration-accent decoration-2 hover:text-accent-ink">{t.slides}</a></>}
           </p>
         </div>
       )}
 
       {cover && (
         <div class="min-w-0">
-          <div class="rounded-2xl bg-white p-3.5">
+          <div class="bg-[#F5F3EF] p-3.5">
             <Image src={cover} alt="" widths={[360, 540, 720]} sizes="(min-width: 768px) 380px, 90vw" class="w-full aspect-[4/3] object-contain block" loading="eager" />
           </div>
-          <p class="text-[13px] text-white/60 mt-2">{t.fromArticle}</p>
+          <p class="text-[13px] text-text-muted mt-2">{t.fromArticle}</p>
         </div>
       )}
 
       {keyItem && (
-        <div class="min-w-0 border-l-[3px] border-accent pl-5 py-1.5">
-          <b class="block text-xs uppercase tracking-[0.12em] text-accent mb-2">{t.oneSentence}</b>
-          <p class="text-2xl font-extrabold leading-tight tracking-[-0.01em] text-white">{keyItem.value}</p>
+        <div class="min-w-0 border-t-[14px] border-accent pt-4">
+          <b class="block label-mono !text-accent-ink mb-2">{t.oneSentence}</b>
+          <p class="text-2xl font-black leading-tight tracking-[-0.01em] text-text-dark dark:text-text-light">{keyItem.value}</p>
         </div>
       )}
     </div>
@@ -191,10 +191,10 @@ const t = lang === 'en'
 
   {summaryItems.length > 0 && (
     <section class="max-w-[1080px] mx-auto px-5" aria-label={lang === 'en' ? 'In brief' : 'In sintesi'}>
-      <dl class="grid grid-cols-2 md:[grid-template-columns:repeat(var(--n),minmax(0,1fr))] border-b border-border" style={`--n:${summaryItems.length}`}>
+      <dl class="grid grid-cols-2 md:[grid-template-columns:repeat(var(--n),minmax(0,1fr))] border-y-[5px] border-text-dark dark:border-text-light" style={`--n:${summaryItems.length}`}>
         {summaryItems.map((it, i) => (
-          <div class:list={['py-6 pr-5 text-[15px] leading-[1.45] text-text-dark', i > 0 && 'md:pl-5 md:border-l md:border-border', i % 2 === 1 && 'pl-5 border-l border-border md:pl-5']}>
-            <dt class="block text-xs font-bold uppercase tracking-[0.1em] text-accent mb-1.5">{it.label}</dt>
+          <div class:list={['py-6 pr-5 text-[15px] leading-[1.45] text-text-dark dark:text-text-light', i > 0 && 'md:pl-5 md:border-l md:border-border dark:md:border-border-dark', i % 2 === 1 && 'pl-5 border-l border-border dark:border-border-dark md:pl-5']}>
+            <dt class="block label-mono !text-accent-ink mb-1.5">{it.label}</dt>
             <dd>{it.value}</dd>
           </div>
         ))}
@@ -211,7 +211,7 @@ const t = lang === 'en'
         <ul class="pb-3 space-y-1.5 text-sm">
           {tocItems.map(h => (
             <li style={`padding-left: ${(h.depth - 2) * 1}rem`}>
-              <a href={`#${h.slug}`} class="text-text-muted hover:text-accent transition-colors">{h.text}</a>
+              <a href={`#${h.slug}`} class="text-text-muted hover:text-accent-ink transition-colors">{h.text}</a>
             </li>
           ))}
         </ul>
@@ -228,17 +228,17 @@ const t = lang === 'en'
 
     <!-- Related posts -->
     {relatedPosts.length > 0 && (
-      <div class="mt-14 pt-10 border-t border-border">
-        <h3 class="text-2xl md:text-3xl font-extrabold tracking-tight text-text-dark mb-6">
+      <div class="mt-14">
+        <h3 class="text-3xl md:text-4xl font-black tracking-tight text-text-dark dark:text-text-light mb-6">
           {lang === 'it' ? 'Articoli correlati' : 'Related articles'}
         </h3>
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-10">
           {relatedPosts.map(rp => (
-            <a href={postHref(rp.id, lang)} class="group surface-link block p-5">
+            <a href={postHref(rp.id, lang)} class="group surface-link block pt-5">
               <time class="label-mono">
                 {rp.data.date.toLocaleDateString(lang === 'it' ? 'it-IT' : 'en-US', { month: 'short', day: 'numeric', year: 'numeric' })}
               </time>
-              <h4 class="mt-2 font-bold leading-snug text-text-dark group-hover:text-accent transition-colors line-clamp-3">
+              <h4 class="mt-2 text-lg font-black tracking-tight leading-snug text-text-dark group-hover:text-accent-ink transition-colors line-clamp-3">
                 {rp.data.title}
               </h4>
             </a>
@@ -254,7 +254,7 @@ const t = lang === 'en'
           href={editUrl}
           target="_blank"
           rel="noopener noreferrer"
-          class="text-xs text-text-muted hover:text-accent transition-colors"
+          class="text-xs text-text-muted hover:text-accent-ink transition-colors"
         >
           {lang === 'it' ? 'Modifica su GitHub' : 'Edit on GitHub'}
         </a>

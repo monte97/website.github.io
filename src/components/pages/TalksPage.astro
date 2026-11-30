@@ -78,15 +78,15 @@ const t = lang === 'en'
 ---
 
 <PageLayout title={t.pageTitle} description={t.pageDesc} ogImage="/og/talks.png" lang={lang}>
-  <section slot="hero" class="bg-base-light border-b border-border">
+  <section slot="hero" class="bg-base-light dark:bg-base-dark">
     <div class="max-w-5xl mx-auto px-5 py-14 md:py-16 grid md:grid-cols-[1fr_1.4fr] gap-10 md:gap-12 items-center">
       <div>
-        <h1 class="font-extrabold tracking-tight text-text-dark leading-[1.06] text-4xl sm:text-5xl">{t.heroTitle}</h1>
+        <h1 class="font-black tracking-tight text-text-dark dark:text-text-light leading-[1.02] text-5xl sm:text-6xl md:text-7xl">{t.heroTitle}</h1>
         <p class="mt-5 text-lg text-text-muted leading-relaxed">{t.intro}</p>
         <p class="mt-5 label-mono">{t.note}</p>
       </div>
       <div>
-        <p class="text-[13px] font-semibold uppercase tracking-[0.12em] text-text-muted mb-5">{lang === 'en' ? "You've seen me at" : 'Mi hai visto a'}</p>
+        <p class="label-mono !text-accent-ink mb-5">{lang === 'en' ? "You've seen me at" : 'Mi hai visto a'}</p>
         <div class="grid grid-cols-3 gap-x-5 gap-y-7 items-center">
           {LOGHI_HERO.map((f) => (
             <img src={`/images/loghi/${f}`} alt={f.replace(/[-.].*$/, '')} class={`w-full max-w-[200px] h-[52px] md:h-[62px] object-contain ${CENTRATI.test(f) ? 'object-center' : 'object-left'}`} />
@@ -98,23 +98,23 @@ const t = lang === 'en'
 
   {upcoming.length > 0 && (
     <section class="mb-20 fade-in-section">
-      <h2 class="text-2xl md:text-3xl font-extrabold tracking-tight text-text-dark mb-6"><span class="text-accent">{t.upcomingTitle}</span></h2>
-      <div class="surface-card overflow-hidden divide-y divide-border">
+      <h2 class="text-3xl md:text-4xl font-black tracking-tight text-text-dark mb-6"><span class="text-accent-ink">{t.upcomingTitle}</span></h2>
+      <div class="surface-card divide-y divide-border">
         {upcoming.map((talk) => {
           return (
-            <a href={`${prefix}/talks/${talk.slug}/`} class="group flex items-center gap-4 md:gap-6 p-4 md:p-6 hover:bg-base-light/60 transition-colors">
+            <a href={`${prefix}/talks/${talk.slug}/`} class="group flex items-center gap-4 md:gap-6 py-5 md:py-6 hover:text-accent-ink transition-colors">
               <div class="shrink-0 w-14 md:w-20 text-center">
-                <p class="font-mono text-xs md:text-sm uppercase tracking-[0.12em] font-bold text-accent">{fmtMonth(talk.date)}</p>
-                <p class="text-xl md:text-3xl font-extrabold tracking-tight text-text-dark leading-none mt-1">{fmtYear(talk.date)}</p>
+                <p class="label-mono !text-accent-ink">{fmtMonth(talk.date)}</p>
+                <p class="display text-xl md:text-3xl text-text-dark leading-none mt-1">{fmtYear(talk.date)}</p>
               </div>
               <div class="flex-1 min-w-0">
                 {logoFor(talk.event)
                   ? <div class="flex items-center gap-3"><img src={logoFor(talk.event)} alt={talk.event} style={`height:${logoH(talk.event, 32)}px`} class="w-auto max-w-[180px] object-contain object-left" /><span class="label-mono">{talk.location}</span></div>
                   : <p class="label-mono">{talk.event} &middot; {talk.location}</p>}
-                <h3 class="text-lg md:text-2xl font-bold tracking-tight leading-snug text-text-dark mt-1 group-hover:text-accent transition-colors">{talk.title[lang]}</h3>
+                <h3 class="text-lg md:text-2xl font-black tracking-tight leading-snug text-text-dark mt-1 group-hover:text-accent-ink transition-colors">{talk.title[lang]}</h3>
                 <TalkLanguage language={talk.language} lang={lang} class="mt-2" />
               </div>
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="hidden sm:block h-5 w-5 shrink-0 text-accent" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="hidden sm:block h-5 w-5 shrink-0 text-accent-ink" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
             </a>
           );
         })}
@@ -124,22 +124,22 @@ const t = lang === 'en'
 
   {past.length > 0 && (
     <section class="mb-20 fade-in-section">
-      <h2 class="text-2xl md:text-3xl font-extrabold tracking-tight text-text-dark mb-6">{t.pastTitle}</h2>
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+      <h2 class="text-3xl md:text-4xl font-black tracking-tight text-text-dark mb-6">{t.pastTitle}</h2>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-10">
         {past.map((talk) => {
           const img = coverFor(talk.slug);
           return (
-            <a href={`${prefix}/talks/${talk.slug}/`} class="group surface-link overflow-hidden flex flex-col h-full">
+            <a href={`${prefix}/talks/${talk.slug}/`} class="group surface-link pt-5 flex flex-col h-full">
               {img ? (
                 <img src={img} alt={talk.title[lang]} class="w-full aspect-[4/3] object-cover" loading="lazy" />
               ) : (
-                <div class="w-full aspect-[4/3] bg-surface" aria-hidden="true"></div>
+                <div class="w-full aspect-[4/3] border border-border" aria-hidden="true"></div>
               )}
-              <div class="p-5 flex-1 flex flex-col">
+              <div class="pt-4 flex-1 flex flex-col">
                 {logoFor(talk.event)
-                  ? <div class="flex items-center justify-between gap-3"><img src={logoFor(talk.event)} alt={talk.event} style={`height:${logoH(talk.event, 30)}px`} class="w-auto max-w-[170px] object-contain object-left" loading="lazy" /><span class="label-mono !text-accent font-bold whitespace-nowrap">{fmtDate(talk.date)}</span></div>
-                  : <p class="label-mono !text-accent font-bold">{talk.event} &middot; {fmtDate(talk.date)}</p>}
-                <h3 class="text-lg font-bold tracking-tight text-text-dark mt-2 leading-snug line-clamp-3 group-hover:text-accent transition-colors">{talk.title[lang]}</h3>
+                  ? <div class="flex items-center justify-between gap-3"><img src={logoFor(talk.event)} alt={talk.event} style={`height:${logoH(talk.event, 30)}px`} class="w-auto max-w-[170px] object-contain object-left" loading="lazy" /><span class="label-mono !text-accent-ink font-bold whitespace-nowrap">{fmtDate(talk.date)}</span></div>
+                  : <p class="label-mono !text-accent-ink font-bold">{talk.event} &middot; {fmtDate(talk.date)}</p>}
+                <h3 class="text-lg font-black tracking-tight text-text-dark mt-2 leading-snug line-clamp-3 group-hover:text-accent-ink transition-colors">{talk.title[lang]}</h3>
                 <p class="text-sm text-text-muted mt-auto pt-4">{talk.location}</p>
               </div>
             </a>

@@ -26,14 +26,14 @@ const text = {
 const t = text[lang];
 ---
 
-<section class="py-20 border-t border-border/30 dark:border-border-dark/30 fade-in-section" aria-label={t.eyebrow}>
+<section class="py-20 fade-in-section" aria-label={t.eyebrow}>
   <div class="max-w-5xl mx-auto px-5">
     <SectionHeading eyebrow={t.eyebrow} title={t.title} subtitle={t.intro} class="mb-10" />
 
-    <div class="grid grid-cols-1 md:grid-cols-3 gap-5 stagger-children">
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-10 stagger-children">
       {sharedSignals[lang].map((s) => (
-        <div class="surface-card border-l-[3px] border-l-accent p-6 h-full">
-          <h3 class="font-semibold text-base text-text-dark dark:text-text-light mb-2">
+        <div class="surface-card pt-5 h-full">
+          <h3 class="font-black text-lg tracking-tight text-text-dark dark:text-text-light mb-2">
             {s.title}
           </h3>
           <p class="text-text-muted text-sm leading-relaxed">

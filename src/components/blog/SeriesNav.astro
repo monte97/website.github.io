@@ -43,7 +43,7 @@ const t = {
     <summary class="flex flex-wrap items-center gap-x-2 py-3 cursor-pointer list-none [&::-webkit-details-marker]:hidden">
       <span>{`${t.part} ${currentIndex + 1} ${t.of} ${seriesPosts.length}`}</span>
       <span aria-hidden="true">·</span>
-      <b class="text-accent">{seriesLabel}</b>
+      <b class="text-accent-ink">{seriesLabel}</b>
       <span aria-hidden="true">·</span>
       <span class="text-text-muted">{t.all}{' '}<span class="inline-block transition-transform group-open:rotate-180" aria-hidden="true">▾</span></span>
     </summary>
@@ -54,13 +54,13 @@ const t = {
         return (
           <li>
             {isCurrent ? (
-              <span class="block py-1 px-3 border-l-2 border-accent font-semibold text-accent">
+              <span class="block py-1 px-3 border-l-2 border-accent font-semibold text-accent-ink">
                 {i + 1}. {post.data.title}
               </span>
             ) : (
               <a
                 href={postHref(post.id, lang)}
-                class="block py-1 px-3 border-l-2 border-transparent text-text-muted hover:text-accent hover:border-accent/50 transition-colors"
+                class="block py-1 px-3 border-l-2 border-transparent text-text-muted hover:text-accent-ink hover:border-accent/50 transition-colors"
               >
                 {i + 1}. {post.data.title}
               </a>
@@ -72,11 +72,11 @@ const t = {
 
     <div class="flex items-center justify-between gap-4 pb-3 text-sm">
       {prevPost ? (
-        <a href={postHref(prevPost.id, lang)} class="text-text-muted hover:text-accent transition-colors truncate" title={prevPost.data.title}>&larr; {t.prev}</a>
+        <a href={postHref(prevPost.id, lang)} class="text-text-muted hover:text-accent-ink transition-colors truncate" title={prevPost.data.title}>&larr; {t.prev}</a>
       ) : <span />}
-      {landingHref && <a href={landingHref} class="text-text-muted hover:text-accent transition-colors">{seriesLabel}</a>}
+      {landingHref && <a href={landingHref} class="text-text-muted hover:text-accent-ink transition-colors">{seriesLabel}</a>}
       {nextPost ? (
-        <a href={postHref(nextPost.id, lang)} class="text-text-muted hover:text-accent transition-colors truncate text-right" title={nextPost.data.title}>{t.next} &rarr;</a>
+        <a href={postHref(nextPost.id, lang)} class="text-text-muted hover:text-accent-ink transition-colors truncate text-right" title={nextPost.data.title}>{t.next} &rarr;</a>
       ) : <span />}
     </div>
   </details>

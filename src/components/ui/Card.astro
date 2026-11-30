@@ -9,11 +9,11 @@ interface Props {
 
 const { pillar, class: className = '' } = Astro.props;
 
-const borderClass = pillar ? `border-l-[3px] ${pillarStyles[pillar].borderLeft}` : '';
+const borderClass = '';
 ---
 
 <div class:list={[
-  'surface-link p-6',
+  'surface-link pt-5',
   'h-full flex flex-col',
   borderClass,
   className,

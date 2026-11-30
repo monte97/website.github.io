@@ -16,13 +16,13 @@
           v-model="searchQuery"
           type="text"
           :placeholder="t('searchPlaceholder')"
-          class="w-full pl-9 pr-9 py-2 rounded-lg text-sm border border-border/50 dark:border-border-dark/50 bg-surface dark:bg-surface-dark text-text-dark dark:text-text-light placeholder-text-muted focus:outline-none focus:border-accent focus:ring-1 focus:ring-accent/30 transition-colors"
+          class="w-full pl-9 pr-9 py-2 text-sm border-0 border-b-4 border-text-dark dark:border-text-light bg-transparent text-text-dark dark:text-text-light placeholder-text-muted focus:outline-none focus:border-accent transition-colors"
         />
         <button
           v-if="searchQuery"
           @click="clearSearch"
           aria-label="Clear search"
-          class="absolute right-2.5 top-1/2 -translate-y-1/2 text-text-muted hover:text-accent transition-colors cursor-pointer"
+          class="absolute right-2.5 top-1/2 -translate-y-1/2 text-text-muted hover:text-accent-ink transition-colors cursor-pointer"
         >
           <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" viewBox="0 0 20 20" fill="currentColor">
             <path fill-rule="evenodd" d="M4.293 4.293a1 1 0 011.414 0L10 8.586l4.293-4.293a1 1 0 111.414 1.414L11.414 10l4.293 4.293a1 1 0 01-1.414 1.414L10 11.414l-4.293 4.293a1 1 0 01-1.414-1.414L8.586 10 4.293 5.707a1 1 0 010-1.414z" clip-rule="evenodd" />
@@ -38,10 +38,10 @@
           <button
             @click="setPillar(null)"
             :aria-pressed="activePillar === null"
-            class="px-3 py-1.5 rounded-full text-sm font-medium transition-colors cursor-pointer"
+            class="px-1 py-1 text-sm font-bold transition-colors cursor-pointer border-b-4"
             :class="activePillar === null
-              ? 'bg-accent/15 text-accent border-2 border-accent/30'
-              : 'text-text-muted border-2 border-transparent hover:bg-text-muted/10'"
+              ? 'text-text-dark dark:text-text-light border-accent'
+              : 'text-text-muted border-transparent hover:border-accent'"
           >
             {{ t('all') }}
             <span class="ml-1 text-xs opacity-70">{{ props.posts.length }}</span>
@@ -53,10 +53,10 @@
             :key="p"
             @click="setPillar(p)"
             :aria-pressed="activePillar === p"
-            class="px-3 py-1.5 rounded-full text-sm font-medium transition-colors cursor-pointer"
+            class="px-1 py-1 text-sm font-bold transition-colors cursor-pointer border-b-4"
             :class="activePillar === p
               ? pillarStyles[p].tabActive
-              : 'text-text-muted border-2 border-transparent hover:bg-text-muted/10'"
+              : 'text-text-muted border-transparent hover:border-accent'"
           >
             {{ getPillarLabel(p) }}
             <span class="ml-1 text-xs opacity-70">{{ pillarCounts[p] }}</span>
@@ -69,10 +69,10 @@
             @click="dropdownOpen = !dropdownOpen"
             aria-haspopup="listbox"
             :aria-expanded="dropdownOpen"
-            class="flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-sm font-medium transition-colors cursor-pointer border"
+            class="flex items-center gap-1.5 px-1 py-1 text-sm font-bold transition-colors cursor-pointer border-b-4"
             :class="activeCategory
-              ? 'bg-accent/10 text-accent border-accent/30'
-              : 'text-text-muted border-border/50 dark:border-border-dark/50 hover:border-border dark:hover:border-border-dark'"
+              ? 'text-accent-ink border-accent'
+              : 'text-text-muted border-transparent hover:border-accent'"
           >
             {{ activeCategory ? (categoryLabels[activeCategory] || activeCategory) : t('topic') }}
             <svg
@@ -92,7 +92,7 @@
               v-if="dropdownOpen"
               role="listbox"
               @keydown.escape="dropdownOpen = false"
-              class="absolute right-0 top-full mt-1 w-56 surface-card z-20 py-1 overflow-hidden"
+              class="absolute right-0 top-full mt-1 w-56 z-20 py-1 overflow-hidden border-t-[5px] border-text-dark dark:border-text-light bg-base-light dark:bg-base-dark"
             >
               <button
                 v-for="cat in availableCategories"
@@ -102,8 +102,8 @@
                 :aria-selected="activeCategory === cat.name"
                 class="w-full flex items-center justify-between px-3 py-2 text-sm transition-colors cursor-pointer"
                 :class="activeCategory === cat.name
-                  ? 'bg-accent/10 text-accent font-medium'
-                  : 'hover:bg-text-muted/8 text-text-dark dark:text-text-light'"
+                  ? 'text-accent-ink font-bold'
+                  : 'hover:text-accent-ink text-text-dark dark:text-text-light'"
               >
                 <span class="flex items-center gap-2">
                   <span
@@ -133,7 +133,7 @@
           v-if="searchQuery.trim()"
           @click="clearSearch"
           aria-label="Remove search filter"
-          class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-medium bg-text-muted/15 text-text-dark dark:text-text-light hover:bg-text-muted/25 transition-colors cursor-pointer"
+          class="inline-flex items-center gap-1 py-0.5 text-xs font-bold border-b-2 border-text-dark dark:border-text-light text-text-dark dark:text-text-light hover:border-accent transition-colors cursor-pointer"
         >
           {{ t('search') }} "{{ searchQuery.trim() }}"
           <svg xmlns="http://www.w3.org/2000/svg" class="w-3 h-3" viewBox="0 0 20 20" fill="currentColor">
@@ -146,7 +146,7 @@
           v-if="activePillar"
           @click="setPillar(null)"
           aria-label="Remove pillar filter"
-          class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-medium transition-colors cursor-pointer"
+          class="inline-flex items-center gap-1 py-0.5 border-b-2 border-accent transition-colors cursor-pointer"
           :class="pillarStyles[activePillar].badge"
         >
           {{ getPillarLabel(activePillar) }}
@@ -160,7 +160,7 @@
           v-if="activeCategory"
           @click="clearCategory"
           aria-label="Remove category filter"
-          class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-medium bg-accent/15 text-accent hover:bg-accent/25 transition-colors cursor-pointer"
+          class="inline-flex items-center gap-1 py-0.5 text-xs font-bold border-b-2 border-accent text-accent-ink hover:border-text-dark transition-colors cursor-pointer"
         >
           {{ categoryLabels[activeCategory] || activeCategory }}
           <svg xmlns="http://www.w3.org/2000/svg" class="w-3 h-3" viewBox="0 0 20 20" fill="currentColor">
@@ -174,7 +174,7 @@
           :key="tag"
           @click="toggleTag(tag)"
           :aria-label="`Remove tag filter: ${tag}`"
-          class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-medium bg-accent/15 text-accent hover:bg-accent/25 transition-colors cursor-pointer"
+          class="inline-flex items-center gap-1 py-0.5 text-xs font-bold border-b-2 border-accent text-accent-ink hover:border-text-dark transition-colors cursor-pointer"
         >
           {{ tag }}
           <svg xmlns="http://www.w3.org/2000/svg" class="w-3 h-3" viewBox="0 0 20 20" fill="currentColor">
@@ -186,7 +186,7 @@
         <button
           v-if="filterCount > 1"
           @click="clearAllFilters"
-          class="text-xs text-text-muted hover:text-accent transition-colors cursor-pointer ml-1 underline underline-offset-2"
+          class="text-xs text-text-muted hover:text-accent-ink transition-colors cursor-pointer ml-1 underline underline-offset-2"
         >
           {{ t('clearAll') }}
         </button>
@@ -200,17 +200,17 @@
         <a
           v-if="featuredPost"
           :href="featuredPost.href"
-          class="group block mb-6"
+          class="group block mb-10"
           data-umami-event="blog-read"
           :data-umami-event-pillar="featuredPost.pillar ?? ''"
           :data-umami-event-category="featuredPost.category ?? ''"
         >
-          <div class="surface-link overflow-hidden">
-            <div class="p-6">
+          <div class="surface-link">
+            <div class="pt-5">
               <!-- Meta row -->
               <div class="flex items-center gap-2 mb-3">
                 <time
-                  class="text-xs text-text-muted tabular-nums"
+                  class="label-mono !text-text-muted tabular-nums"
                   :datetime="featuredPost.date"
                 >
                   {{ formatDate(featuredPost.date) }}
@@ -218,7 +218,7 @@
                 <span
                   v-if="featuredPost.pillar"
                   :class="[
-                    'inline-flex items-center px-2 py-0.5 rounded text-xs font-medium tracking-wide',
+                    'inline-flex items-center',
                     pillarStyles[featuredPost.pillar].badge,
                   ]"
                 >
@@ -226,13 +226,13 @@
                 </span>
                 <span
                   v-if="featuredPost.readingTime"
-                  class="text-xs text-text-muted"
+                  class="label-mono !text-text-muted"
                 >
                   {{ featuredPost.readingTime }} min
                 </span>
               </div>
               <!-- Title -->
-              <h3 class="text-xl font-bold mb-2 text-text-dark dark:text-text-light group-hover:text-accent transition-colors leading-snug">
+              <h3 class="text-2xl font-black tracking-tight mb-2 text-text-dark dark:text-text-light group-hover:text-accent-ink transition-colors leading-snug">
                 {{ featuredPost.title }}
               </h3>
               <!-- Description (no line-clamp) -->
@@ -248,10 +248,10 @@
                   v-for="tag in featuredPost.tags.slice(0, 5)"
                   :key="tag"
                   @click.prevent.stop="toggleTag(tag)"
-                  class="text-[11px] px-1.5 py-0.5 rounded transition-colors cursor-pointer"
+                  class="text-[11px] transition-colors cursor-pointer border-b-2"
                   :class="isTagActive(tag)
-                    ? 'bg-accent/15 text-accent'
-                    : 'text-text-muted/80 bg-text-muted/8 hover:bg-text-muted/15'"
+                    ? 'text-accent-ink border-accent'
+                    : 'text-text-muted/80 border-transparent hover:border-accent'"
                 >
                   {{ tag }}
                 </button>
@@ -261,7 +261,7 @@
         </a>
 
         <!-- Grid of regular post cards -->
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-10">
           <a
             v-for="post in gridPosts"
             :key="post.id"
@@ -275,15 +275,13 @@
               :class="[
                 'h-full flex flex-col',
                 'surface-link',
-                post.pillar ? 'border-l-[3px]' : '',
-                post.pillar ? pillarStyles[post.pillar].borderLeft : '',
-                'p-6',
+                'pt-5',
               ]"
             >
               <!-- Meta row -->
               <div class="flex items-center gap-2 mb-3">
                 <time
-                  class="text-xs text-text-muted tabular-nums"
+                  class="label-mono !text-text-muted tabular-nums"
                   :datetime="post.date"
                 >
                   {{ formatDate(post.date) }}
@@ -291,7 +289,7 @@
                 <span
                   v-if="post.pillar"
                   :class="[
-                    'inline-flex items-center px-2 py-0.5 rounded text-xs font-medium tracking-wide',
+                    'inline-flex items-center',
                     pillarStyles[post.pillar].badge,
                   ]"
                 >
@@ -299,13 +297,13 @@
                 </span>
                 <span
                   v-if="post.readingTime"
-                  class="text-xs text-text-muted"
+                  class="label-mono !text-text-muted"
                 >
                   {{ post.readingTime }} min
                 </span>
               </div>
               <!-- Title -->
-              <h3 class="text-base font-semibold mb-1.5 text-text-dark dark:text-text-light group-hover:text-accent transition-colors leading-snug">
+              <h3 class="text-lg font-black tracking-tight mb-1.5 text-text-dark dark:text-text-light group-hover:text-accent-ink transition-colors leading-snug">
                 {{ post.title }}
               </h3>
               <!-- Description -->
@@ -321,10 +319,10 @@
                   v-for="tag in post.tags.slice(0, 3)"
                   :key="tag"
                   @click.prevent.stop="toggleTag(tag)"
-                  class="text-[11px] px-1.5 py-0.5 rounded transition-colors cursor-pointer"
+                  class="text-[11px] transition-colors cursor-pointer border-b-2"
                   :class="isTagActive(tag)
-                    ? 'bg-accent/15 text-accent'
-                    : 'text-text-muted/80 bg-text-muted/8 hover:bg-text-muted/15'"
+                    ? 'text-accent-ink border-accent'
+                    : 'text-text-muted/80 border-transparent hover:border-accent'"
                 >
                   {{ tag }}
                 </button>
@@ -340,7 +338,7 @@
           </p>
           <button
             @click="clearAllFilters"
-            class="px-4 py-2 rounded-lg border border-border dark:border-border-dark text-sm font-medium hover:border-accent hover:text-accent transition-colors cursor-pointer"
+            class="px-6 py-2 border-4 border-text-dark dark:border-text-light text-sm font-black hover:border-accent transition-colors cursor-pointer"
           >
             {{ t('clearFilter') }}
           </button>

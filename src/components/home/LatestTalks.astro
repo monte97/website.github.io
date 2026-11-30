@@ -35,7 +35,7 @@ const t = lang === 'en'
 ---
 
 {recent.length > 0 && (
-  <section class="py-20 border-t border-border/30 dark:border-border-dark/30 fade-in-section" aria-label={t.title}>
+  <section class="py-20 fade-in-section" aria-label={t.title}>
     <div class="max-w-5xl mx-auto px-5">
       <SectionHeading
         eyebrow={t.eyebrow}
@@ -43,24 +43,24 @@ const t = lang === 'en'
         action={{ href: `${prefix}/talks/`, label: t.cta }}
       />
 
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-5 stagger-children">
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-10 stagger-children">
         {recent.map((talk) => {
           const img = talkImagesFrom(allTalkImages, talk.slug)[0];
           return (
             <a
               href={`${prefix}/talks/${talk.slug}/`}
-              class="group surface-link overflow-hidden flex flex-col h-full"
+              class="group surface-link pt-5 flex flex-col h-full"
             >
               {img ? (
                 <img src={img} alt={talk.title[lang]} class="w-full h-32 object-cover" loading="lazy" />
               ) : (
-                <div class="w-full h-32 bg-accent/10 flex items-center justify-center">
-                  <span class="label-mono !text-accent">{t.upcoming}</span>
+                <div class="w-full h-32 border border-border dark:border-border-dark flex items-center justify-center">
+                  <span class="label-mono !text-accent-ink">{t.upcoming}</span>
                 </div>
               )}
-              <div class="p-5 flex-1">
-                <p class="text-xs text-text-muted">{talk.event} &middot; {fmtDate(talk.date)} &middot; <span class="font-mono font-semibold uppercase text-accent">{talk.language}</span></p>
-                <h3 class="text-base font-semibold text-text-dark dark:text-text-light mt-1 leading-snug line-clamp-3 group-hover:text-accent transition-colors">
+              <div class="pt-4 flex-1">
+                <p class="label-mono !text-accent-ink">{talk.event} &middot; {fmtDate(talk.date)} &middot; {talk.language}</p>
+                <h3 class="text-lg font-black tracking-tight text-text-dark dark:text-text-light mt-1 leading-snug line-clamp-3 group-hover:text-accent-ink transition-colors">
                   {talk.title[lang]}
                 </h3>
               </div>

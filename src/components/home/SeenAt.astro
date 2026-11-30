@@ -38,9 +38,9 @@ const logos = [
 ];
 ---
 
-<section class="bg-base-light border-b border-border" aria-label={label}>
+<section class="bg-base-light border-t-[5px] border-[#1F2A44]" aria-label={label}>
   <div class="max-w-5xl mx-auto px-5 py-14">
-    <p class="text-center text-[13px] font-semibold uppercase tracking-[0.12em] text-[#606070]">{label}</p>
+    <p class="label-mono !text-[#4A5470] text-center">{label}</p>
     <div class="mt-8 flex flex-wrap justify-center gap-x-6 md:gap-x-12 gap-y-7 md:gap-y-9 items-center">
       {logos.map(l => (
         <a
@@ -57,7 +57,7 @@ const logos = [
         </a>
       ))}
     </div>
-    <p class="mt-10 flex items-center justify-center gap-3 text-[13px] font-semibold uppercase tracking-[0.12em] text-[#606070]">
+    <p class="mt-10 flex items-center justify-center gap-3 label-mono !text-[#4A5470]">
       {writesLabel}
       <a href={writesFor.href} rel="noopener" target="_blank" title={writesFor.name} class="transition-transform duration-200 hover:scale-[1.03]">
         <img src={writesFor.logo} alt={writesFor.name} loading="lazy" class="h-[30px] w-auto" />
