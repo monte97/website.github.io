@@ -226,7 +226,7 @@ export const talks: Talk[] = [
       en: "I upgraded to .NET 11. Did my 2015 LINQ notice?",
     },
     language: 'it',
-    event: '.NET Conf 2026 Romagna',
+    event: '.NET Conference 2026 Romagna',
     date: '2026-12-16',
     location: 'Faenza, IT',
     status: 'upcoming',

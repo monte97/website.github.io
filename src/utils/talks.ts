@@ -18,7 +18,7 @@ export const LOGHI: [RegExp, string][] = [
   [/devfest alps/i, 'devfest-alps.svg'],
   [/modena full ?stack/i, 'modena-fullstack.png'],
   [/devfest bari/i, 'devfest-bari.svg'],
-  [/\.net conf .*romagna/i, 'dotnet-conf-romagna.png'],
+  [/\.net conf.*romagna/i, 'dotnet-conf-romagna.png'],
   [/devromagna/i, 'devromagna-orizz.png'],
   [/working software/i, 'working-software.svg'],
   [/\.net conference/i, 'dotnet-conference.png'],
