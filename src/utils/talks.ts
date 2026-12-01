@@ -22,6 +22,8 @@ export const LOGHI: [RegExp, string][] = [
   [/devromagna/i, 'devromagna-orizz.png'],
   [/working software/i, 'working-software.svg'],
   [/\.net conference/i, 'dotnet-conference.png'],
+  // fatto dalla locandina (Inter 800, colori e icona di accensione), l'evento non ha un logo suo
+  [/arci gianni dalmonte/i, 'arresta-il-sistema.svg'],
 ];
 export function eventLogo(event: string): string | null {
   const hit = LOGHI.find(([re]) => re.test(event));
