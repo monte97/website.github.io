@@ -136,6 +136,7 @@ export const talks: Talk[] = [
     },
     links: {
       slides: '/files/talk-token-modena-full-stack-2026.pdf',
+      article: '/blog/verificare/observability/dove-sono-finiti-i-tuoi-token/',
       code: 'https://github.com/monte97/dove-sono-finiti-i-tuoi-token-demo',
       conference: 'https://www.meetup.com/modena-full-stack/events/317552482/',
     },
@@ -157,6 +158,7 @@ export const talks: Talk[] = [
     },
     links: {
       slides: '/files/talk-token-devfest-alps-2026.pdf',
+      article: '/blog/verificare/observability/dove-sono-finiti-i-tuoi-token/',
       code: 'https://github.com/monte97/dove-sono-finiti-i-tuoi-token-demo',
       conference: 'https://devfest.gdgtorino.it/',
       speaker: 'https://devfest.gdgtorino.it/en/talks/dove-sono-finiti-i-tuoi-token-tracciare-un-sistema-multi-agente-/',

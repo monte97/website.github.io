@@ -1,7 +1,7 @@
 ---
 title: "Dove sono finiti i tuoi token? Un sistema di agenti seguito con OpenTelemetry"
 seoTitle: "Agenti AI seguiti con OpenTelemetry"
-date: 2026-12-07T07:30:00.000Z
+date: 2026-12-03T07:30:00.000Z
 description: "Un assistente a cinque agenti sbaglia un orario con un 200: log, metriche e trace trovano dove si spende, il testo spiega perché, il Collector taglia il conto."
 pillar: verificare
 category: observability
@@ -13,7 +13,7 @@ tags:
   - GenAI
   - FinOps
 lang: it
-draft: true
+draft: false
 reviewed: machine
 summary:
   - label: "Problema"

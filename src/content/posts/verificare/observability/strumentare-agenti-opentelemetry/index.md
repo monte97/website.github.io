@@ -1,7 +1,7 @@
 ---
 title: "Strumentare un sistema di agenti con OpenTelemetry: cosa scrive l'SDK e cosa scrivete voi"
 seoTitle: "Strumentare agenti AI con OpenTelemetry"
-date: 2026-12-07T07:40:00.000Z
+date: 2026-12-03T07:40:00.000Z
 description: "I pezzi di OpenTelemetry, cosa scrive il client del modello, gli span di agenti e strumenti, il contesto fra thread, i token come metriche e il testo."
 pillar: verificare
 category: observability
@@ -13,7 +13,7 @@ tags:
   - GenAI
   - Python
 lang: it
-draft: true
+draft: false
 reviewed: machine
 summary:
   - label: "Problema"
