@@ -73,6 +73,7 @@ export const qrEvents: QrEvent[] = [
     slug: 'devfest-bari-2026',
     title: 'DevFest Bari 2026',
     links: [
+      { label: 'Le slide (PDF)', href: 'https://montelli.dev/files/talk-mutation-devfest-bari-2026.pdf' },
       { label: 'Il talk su montelli.dev', href: 'https://montelli.dev/talks/mutation-testing-devfest-bari-2026/' },
       { label: 'L’articolo', href: 'https://montelli.dev/blog/verificare/testing/mutation-testing-oltre-la-coverage/' },
       { label: 'La demo con l’agente', href: 'https://github.com/monte97/stryker-net-copilot/tree/demo-bari-agente/bari-agente' },
