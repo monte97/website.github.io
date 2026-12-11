@@ -75,6 +75,7 @@ export const qrEvents: QrEvent[] = [
     links: [
       { label: 'Il talk su montelli.dev', href: 'https://montelli.dev/talks/mutation-testing-devfest-bari-2026/' },
       { label: 'L’articolo', href: 'https://montelli.dev/blog/verificare/testing/mutation-testing-oltre-la-coverage/' },
+      { label: 'La demo con l’agente', href: 'https://github.com/monte97/stryker-net-copilot/tree/demo-bari-agente/bari-agente' },
       { label: 'Il codice della demo', href: 'https://github.com/monte97/stryker-net-copilot' },
     ],
   },
