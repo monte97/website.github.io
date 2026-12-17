@@ -196,6 +196,7 @@ export const talks: Talk[] = [
       en: "A while ago, on a .NET project, a bug sat in production for weeks with high coverage and a green pipeline. The tests ran through the faulty line and still passed, because their data gave the same result with the right code and with the wrong code. Part of that suite had been written by AI agents.\n\nSince then I ask my tests another question: if this line were wrong, would anyone notice? Stryker.NET answers by introducing small defects into the code and showing which ones survive. Each survivor marks a specific spot where the tests don't check enough, and you can hand it to GitHub Copilot as a request.\n\nIn the talk we build this loop on a .NET project: Copilot writes the tests, Stryker.NET measures them, the survivors go back to the assistant, and Stryker runs again to confirm the gap is closed. We look at how to read the report, how to recognise mutants that no test can kill, what work is left to the people who know the domain, and how to keep a threshold in CI on the code that changes.\n\nYou leave with a method for improving tests, handwritten or generated, and a sense of how far you can trust them.",
     },
     links: {
+      slides: '/files/talk-stryker-dotnet-conference-2026.pdf',
       conference: 'https://dotnetconference.it/',
       code: 'https://github.com/monte97/stryker-net-copilot',
     },
@@ -210,7 +211,7 @@ export const talks: Talk[] = [
     event: 'DevFest Bari 2026',
     date: '2026-12-12',
     location: 'Bari, IT',
-    status: 'upcoming',
+    status: 'delivered',
     abstract: {
       it: "Un progetto senza test, ripreso dopo anni. La scelta ovvia: aggiungere una suite e usare gli strumenti a disposizione, agenti AI compresi, per fare prima. Qualche settimana dopo: centinaia di test verdi, coverage alta, CI configurata. La sensazione di aver saldato un debito.\n\nPoi un bug in produzione. Coperto dai test, promosso da ogni controllo, rimasto lì tranquillo per tre settimane. Il codice c'entrava poco. I test erano formalmente corretti, scritti bene, impeccabili nello stile: semplicemente non erano in grado di trovare quel bug.\n\nÈ lì che ho lanciato per la prima volta il mutation testing. Mi ha detto quello che la coverage non poteva dirmi. La coverage chiede se questo codice è stato eseguito; il mutation testing chiede se i test se ne accorgerebbero, nel caso in cui questo codice fosse sbagliato.\n\nQuesto talk racconta quella storia. Vediamo da dove nasce la distanza tra coverage e mutation score, come si legge un report di mutation testing per ricavarne test migliori senza moltiplicarli, e come portarlo in CI senza che diventi rumore.",
       en: "A project with no tests, picked up again after years. The obvious choice: add a suite and use every tool at hand, AI agents included, to get there faster. A few weeks later: hundreds of green tests, high coverage, CI in place. The feeling of having paid off a debt.\n\nThen a bug in production. Covered by the tests, passed by every check, sitting there quietly for three weeks. The code had little to do with it. The tests were formally correct, well written, flawless in style: they simply could not find that bug.\n\nThat is when I ran mutation testing for the first time. It told me what coverage could not. Coverage asks whether this code was executed; mutation testing asks whether the tests would notice if this code were wrong.\n\nThis talk tells that story. We look at where the gap between coverage and mutation score comes from, how to read a mutation testing report to get better tests out of it without multiplying them, and how to bring it into CI without it turning into noise.",
@@ -225,19 +226,20 @@ export const talks: Talk[] = [
   {
     slug: 'linq-2015-dotnet-11',
     title: {
-      it: "Ho aggiornato a .NET 11. Il mio LINQ del 2015 se n'è accorto?",
-      en: "I upgraded to .NET 11. Did my 2015 LINQ notice?",
+      it: "Il mio LINQ del 2015 è lento? Misuriamolo prima di riscriverlo",
+      en: "Is my 2015 LINQ slow? Let's measure it before rewriting it",
     },
     language: 'it',
     event: '.NET Conference 2026 Romagna',
     date: '2026-12-16',
     location: 'Faenza, IT',
-    status: 'upcoming',
+    status: 'delivered',
     abstract: {
       it: "In tante applicazioni .NET ci sono query LINQ scritte anni fa, quando si faceva GroupBy e poi Count, i dizionari si costruivano a mano e ogni passaggio creava una lista nuova. Aggiornando a .NET 11 vanno più veloci da sole, o conviene metterci le mani?\n\nPer scoprirlo prendiamo un programma che assegna le consegne ai mezzi di una flotta, scritto apposta alla vecchia maniera, e lo misuriamo con BenchmarkDotNet su tutte le versioni, da .NET Framework 4.8 a .NET 11. Poi lo riscriviamo con quello che offrono oggi .NET 11 e C# 15, come FullJoin, CountBy e le nuove collection expression, e lo misuriamo di nuovo. Infine lo mettiamo dietro un'API con EF Core 11 e PostgreSQL e lo carichiamo di richieste, per vedere quanto del guadagno resta quando c'è di mezzo il database.\n\nTorniamo a casa sapendo cosa cercare nel nostro codice, e quando vale la pena aggiornare, riscrivere o lasciare tutto com'è.",
       en: "Plenty of .NET applications carry LINQ queries written years ago, back when you did GroupBy and then Count, built dictionaries by hand and created a new list at every step. Upgrade to .NET 11 and do they get faster on their own, or is it worth rolling up your sleeves?\n\nTo find out we take a program that assigns deliveries to the vehicles of a fleet, written the old way on purpose, and measure it with BenchmarkDotNet on every version from .NET Framework 4.8 to .NET 11. Then we rewrite it with what .NET 11 and C# 15 offer today, such as FullJoin, CountBy and the new collection expressions, and measure it again. Finally we put it behind an API with EF Core 11 and PostgreSQL and load it with requests, to see how much of the gain is left once the database is in the way.\n\nWe go home knowing what to look for in our own code, and when it pays to upgrade, to rewrite, or to leave things as they are.",
     },
     links: {
+      slides: '/files/talk-linq-dotnet-conf-romagna-2026.pdf',
       conference: 'https://www.meetup.com/devromagna/events/317381784/',
     },
   },
