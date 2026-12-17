@@ -17,7 +17,7 @@ lang: it
 draft: false
 reviewed: machine
 series: performance-engineering
-seriesOrder: 20
+seriesOrder: 30
 summary:
   - label: "Problema"
     value: "«Ultimamente è lento», senza un numero, su un servizio che nessuno tocca da anni"
@@ -32,7 +32,7 @@ summary:
     value: "Da fuori, con venti utenti, il p95 scende da 405 a 186 ms"
     note: "La stessa prova gira in GitHub Actions, per ora senza soglia sul tempo"
 openItems:
-  - "Il servizio è costruito per il talk, con dati sintetici: 500 mezzi, 5.000 consegne, 2.000 divieti"
+  - "Il servizio è una demo con dati sintetici, ricostruita dal dispatcher di un audit: 500 mezzi, 5.000 consegne, 2.000 divieti"
   - "Le misure sono di un portatile, con l'API in un container da 2 CPU: valgono i rapporti, i valori assoluti cambiano su un'altra macchina"
   - "Il job in pipeline non ha ancora una soglia sul p95: lo stesso codice su due runner ha fatto 815 e 1.394 ms"
   - "Le query, ora tre quarti della richiesta, non sono state toccate"
@@ -43,7 +43,11 @@ openNote: "I confini delle misure, prima di riportarle su un servizio vero."
 
 La reazione più comune è aprire il codice e riscrivere quello che sembra scritto male, oggi magari chiedendo a un assistente AI di ottimizzarlo. Si finisce con molte modifiche e nessun modo di sapere quale abbia cambiato qualcosa per chi aspetta la risposta.
 
-Il caso di questo articolo è il servizio che ho portato a [.NET Conference 2026 Romagna](/talks/linq-2015-dotnet-11/): un'API .NET che assegna le consegne ai mezzi di una flotta, con query LINQ scritte alla vecchia maniera. Il linguaggio conta poco. Gli strumenti hanno un equivalente in ogni stack, e il metodo resta lo stesso: misurare da fuori, trovare dove va il tempo, riscrivere un passo alla volta e rimisurare.
+Il caso di questo articolo è il servizio che ho portato a [.NET Conference 2026 Romagna](/talks/linq-2015-dotnet-11/): un'API .NET che assegna le consegne ai mezzi di una flotta, con query LINQ scritte alla vecchia maniera. È una [demo con dati sintetici](https://github.com/monte97/linq-lento-demo), ricostruita a partire dal dispatcher di un audit che ho fatto per un cliente. Rispetto a quello, che teneva la flotta in memoria, la demo legge i dati da PostgreSQL a ogni richiesta, e un budget di latenza non è fissato.
+
+Il linguaggio conta poco. Gli strumenti hanno un equivalente in ogni stack, e il metodo resta lo stesso: misurare da fuori, trovare dove va il tempo, riscrivere un passo alla volta e rimisurare.
+
+> **Per approfondire**: perché un numero di performance senza una baseline non si legge è in [Mille richieste al secondo non vogliono dire niente](/blog/verificare/testing/performance-senza-baseline/). Qui la baseline è la prima prova, con uno e con venti utenti.
 
 ## «È lento» diventa tre domande
 
@@ -57,9 +61,7 @@ Il servizio del caso carica da PostgreSQL 500 mezzi, 5.000 consegne, 2.000 divie
 
 ## Una prova di carico medio, scritta come codice
 
-Le prove di carico rispondono a domande diverse: lo smoke verifica che script e servizio rispondano, lo stress va sopra il traffico normale, il picco simula un'ondata improvvisa, la prova di durata tiene il carico per ore, quella di rottura sale finché il servizio cede. La lamentela qui riguarda un giorno normale, e la prova giusta è il carico medio: venti utenti, come nei giorni normali di adesso.
-
-> **Per approfondire**: come si sceglie il tipo di prova partendo da una baseline e da criteri di accettazione è in [Mille richieste al secondo non vogliono dire niente](/blog/verificare/testing/performance-senza-baseline/).
+Ogni tipo di prova di carico risponde a una domanda diversa, dallo smoke alla prova di rottura. La lamentela qui riguarda un giorno normale, e la prova giusta è il carico medio: venti utenti, come nei giorni normali di adesso.
 
 Per farla uso [k6](https://grafana.com/docs/k6/latest/), lo strumento open source di Grafana Labs, per tre ragioni:
 
@@ -86,6 +88,8 @@ Ogni utente chiama l'endpoint, controlla che risponda 200 e ricomincia subito, s
 Con un utente metà delle richieste risponde sotto i 47 millisecondi. A ogni utente in più i punti salgono in rampa, senza un gradino preciso. Con venti utenti, stesso codice e stessi dati, metà delle richieste sta sopra il mezzo secondo e alcune aspettano più di un secondo.
 
 Il numero da tenere è il p95, il tempo sotto cui stanno 95 richieste su 100: 51 millisecondi con un utente, 651 con venti. Venti volte gli utenti producono un'attesa tredici volte più lunga, e la lamentela adesso ha un numero.
+
+> **Per approfondire**: perché la media nasconde le richieste lente e come si leggono i percentili è in [RED dice quando è rotto. USE dice perché.](/blog/verificare/testing/red-use-quando-e-perche/).
 
 ## Prima si cambia quello che costa meno
 
@@ -117,7 +121,7 @@ In qualunque stack la mossa che costa meno (runtime, immagine, configurazione) v
 
 Per sapere in quale pezzo della richiesta va il tempo servono le tracce. [OpenTelemetry](https://opentelemetry.io/) ha un agente per .NET, la [strumentazione automatica](https://opentelemetry.io/docs/zero-code/dotnet/), che si aggiunge da fuori: nel compose bastano una cartella montata e qualche variabile d'ambiente, e il runtime lo carica prima del `Main`. Il codice vecchio resta con zero righe cambiate. ASP.NET Core, EF Core e Npgsql scrivono già le loro attività, e ognuna diventa uno span. Java e Python hanno un agente equivalente.
 
-> **Per approfondire**: come si porta un servizio su OpenTelemetry e Grafana, collector compreso, è nella [serie sull'osservabilità](/blog/verificare/observability/).
+> **Per approfondire**: come si porta un servizio su OpenTelemetry e Grafana, collector compreso, è nella [serie sull'osservabilità](/blog/verificare/observability/); la strumentazione scritta a mano di una pipeline LINQ, con Grafana Tempo, è in [Vedere LINQ in azione](/blog/progettare/system-design/04-tracing-otel-grafana-tempo/).
 
 Con un utente, 500 richieste, una per riga dalla più corta alla più lunga:
 
@@ -136,7 +140,7 @@ In un servizio grande le chiamate dopo l'ultima query sarebbero cento. Il punto 
 
 Le tracce dicono dove, ma non sanno quanto costa un metodo da solo: dentro una richiesta il tempo si muove per le query, la rete, il garbage collector e le altre richieste. La stessa richiesta, con un utente, in quattro prove di fila, va da 22,5 a 24,9 millisecondi di mediana. Per confrontare due versioni di un metodo serve un numero più stabile.
 
-Uno `Stopwatch` attorno alla chiamata dà una misura sola, con il JIT ancora freddo e il garbage collector che passa quando vuole. [BenchmarkDotNet](https://benchmarkdotnet.org/) ripete la misura fino a renderla affidabile. Sul metodo vecchio, con i dati del caso:
+Uno `Stopwatch` attorno alla chiamata dà una misura sola, con il JIT ancora freddo. [BenchmarkDotNet](https://benchmarkdotnet.org/) ripete la misura fino a renderla affidabile. Sul metodo vecchio, con i dati del caso:
 
 1. **La prima chiamata** prende 49,7 millisecondi, perché il JIT compila il metodo. Viene scartata.
 2. **Il pilota** prova blocchi di chiamate sempre più grandi finché un blocco dura abbastanza da rendere trascurabile l'errore del cronometro, e sceglie 32 chiamate.
@@ -144,6 +148,8 @@ Uno `Stopwatch` attorno alla chiamata dà una misura sola, con il JIT ancora fre
 4. **La misura** sono 37 iterazioni da 32 chiamate, da cui escono media e dispersione: 14,9 millisecondi, con mezzo millisecondo di dispersione.
 
 Gira solo in Release, e nel report scrive versione del runtime, processore e sistema operativo, perché ha senso confrontare solo numeri della stessa macchina. In Java lo stesso lavoro lo fa [JMH](https://github.com/openjdk/jmh), in Go i [benchmark del pacchetto `testing`](https://pkg.go.dev/testing#hdr-Benchmarks), in Python [pytest-benchmark](https://pytest-benchmark.readthedocs.io/).
+
+> **Per approfondire**: come si imposta BenchmarkDotNet e i benchmark dei singoli pattern LINQ su .NET 8 sono in [Quanto costa davvero LINQ?](/blog/progettare/system-design/02-benchmark-net8/). Quei numeri vengono da un'altra macchina e da un altro runtime, e non si confrontano con questi.
 
 Il banco si prepara prima di riscrivere, come un test scritto prima del codice:
 
@@ -239,7 +245,7 @@ thresholds: {
 },
 ```
 
-Se una richiesta fallisce o un check non passa, k6 esce con errore e lo step diventa rosso. Sul tempo non c'è ancora una soglia: lo stesso codice su due runner diversi ha fatto un p95 di 815 e di 1.394 millisecondi. Con un rumore così una soglia sul p95 fallirebbe a caso. Il passo successivo è far girare, a ogni pull request, prima i test, poi benchmark e k6 contro il commit precedente, sullo stesso runner, e scegliere la soglia dopo aver misurato quanto varia lo stesso codice.
+Se una richiesta fallisce o un check non passa, k6 esce con errore e lo step diventa rosso. Sul tempo non c'è ancora una soglia: lo stesso codice su due runner diversi ha fatto un p95 di 815 e di 1.394 millisecondi. Con un rumore così una soglia sul p95 fallirebbe a caso. Il tempo accettabile lo decide chi conosce il servizio e i suoi utenti; quanto margine lasciargli in pipeline lo decide la misura del rumore. Il passo successivo è far girare, a ogni pull request, prima i test, poi benchmark e k6 contro il commit precedente, sullo stesso runner, e fissare il margine dopo aver misurato quanto varia lo stesso codice.
 
 ## Misura da fuori, trova dove, riscrivi a passi
 
@@ -254,5 +260,3 @@ Davanti al prossimo servizio lento, l'ordine è questo:
 Chiedere a un assistente AI di rendere il codice più veloce funziona, e nel mio caso, su un file solo, ha trovato il punto e l'ha riscritto bene. Le misure servono a sapere se la modifica è servita, i test a sapere che il risultato è lo stesso, e in pipeline valgono per le sue modifiche come per quelle di chiunque altro.
 
 Una riscrittura costa giorni di lavoro, e la misura dice prima di cominciare quale delle riscritture possibili vale quel tempo. In questo caso era una su tre.
-
-Il codice della demo, con i rami per ogni passo, è su [GitHub](https://github.com/monte97/linq-lento-demo).
