@@ -197,6 +197,7 @@ export const talks: Talk[] = [
     },
     links: {
       slides: '/files/talk-stryker-dotnet-conference-2026.pdf',
+      recording: 'https://www.improove.tech/videos/5963/I-tuoi-test-controllano-davvero-qualcosa-Migliorarli-con-Stryker-NET-e-Copilot',
       conference: 'https://dotnetconference.it/',
       code: 'https://github.com/monte97/stryker-net-copilot',
     },

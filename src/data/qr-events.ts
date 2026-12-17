@@ -85,6 +85,7 @@ export const qrEvents: QrEvent[] = [
     title: '.NET Conference 2026',
     links: [
       { label: 'Le slide (PDF)', href: 'https://montelli.dev/files/talk-stryker-dotnet-conference-2026.pdf' },
+      { label: 'Il video del talk', href: 'https://www.improove.tech/videos/5963/I-tuoi-test-controllano-davvero-qualcosa-Migliorarli-con-Stryker-NET-e-Copilot' },
       { label: 'Il talk su montelli.dev', href: 'https://montelli.dev/talks/test-stryker-net-copilot/' },
       { label: 'Il codice della demo', href: 'https://github.com/monte97/stryker-net-copilot' },
     ],
