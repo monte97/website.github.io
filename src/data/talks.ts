@@ -240,6 +240,8 @@ export const talks: Talk[] = [
     },
     links: {
       slides: '/files/talk-linq-dotnet-conf-romagna-2026.pdf',
+      article: '/blog/verificare/testing/misurare-prima-di-riscrivere/',
+      code: 'https://github.com/monte97/linq-lento-demo',
       conference: 'https://www.meetup.com/devromagna/events/317381784/',
     },
   },
